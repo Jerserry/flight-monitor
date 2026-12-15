@@ -17,7 +17,7 @@
           "cabins": {
             "经济舱": {
               "price": 3741,
-              "target": 3500,
+              "target": 1600,
               "hit": false,
               "airline": "Scoot + Singapore Airlines",
               "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAxLTE1agcIARIDS1VMcgcIARIDRlVLGh4SCjIwMjctMDEtMjJqBwgBEgNGVUtyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
@@ -50,7 +50,7 @@
           "cabins": {
             "经济舱": {
               "price": 3063,
-              "target": 2800,
+              "target": 1800,
               "hit": false,
               "airline": "Emirates",
               "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTAzagcIARIDS1VMcgcIARIDWlJIGh4SCjIwMjctMDctMTRqBwgBEgNaUkhyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
