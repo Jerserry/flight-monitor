@@ -69,6 +69,13 @@ button:active{transform:scale(.96)}
 .monwatch-route{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 9px;border:1px solid var(--line);border-radius:var(--pill);background:var(--card);color:var(--tx2);font-size:12px;cursor:pointer;white-space:nowrap}
 .monwatch-route:hover{border-color:var(--line2);background:var(--hover)}
 .monwatch-route.on{border-color:var(--blue);background:rgba(11,98,214,.07);color:var(--blue);font-weight:600}
+.rank-hd{font-size:11px;color:var(--mut);letter-spacing:.02em;padding:2px 0 4px}
+.rank-leg{display:inline-block;font-size:10px;font-weight:500;color:var(--blue);background:rgba(11,98,214,.09);border-radius:var(--pill);padding:1px 7px;margin-left:5px;vertical-align:middle}
+.rank-link{font-size:11px;color:var(--blue);text-decoration:none;margin-top:2px}
+.rank-link:hover{text-decoration:underline}
+.monwatch-foot .chg.down{color:var(--green);font-weight:600}
+.monwatch-foot .chg.up{color:var(--red,#d92d20);font-weight:600}
+.monwatch-foot .chg.flat{color:var(--mut)}
 .monwatch-list{display:flex;flex-wrap:wrap;gap:10px}
 .monwatch{flex:1 1 420px;max-width:calc(50% - 5px);min-width:0;border:1px solid var(--line);border-radius:var(--r3);background:var(--headbg);padding:12px 14px;display:grid;grid-template-columns:minmax(160px,.8fr) minmax(200px,1fr);grid-template-areas:"head head" "main svg" "foot foot";gap:9px 14px}
 .monwatch:only-child{max-width:none}

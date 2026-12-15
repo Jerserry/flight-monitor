@@ -317,6 +317,58 @@ function renderMonitor(){
   const routesEl=document.getElementById('monRoutes');
   const listEl=document.getElementById('monList');
   if(!routesEl||!listEl) return;
+
+  // ===== 真实数据：低价榜单（所有航段×舱位按当前价从低到高） =====
+  if(state.live && liveData && liveData.routes){
+    const histAll = liveData.history || {};
+    const rows = [];
+    liveData.routes.forEach(r=>{
+      r.legs.forEach(leg=>{
+        Object.entries(leg.cabins||{}).forEach(([cname,c])=>{
+          if(c.price==null) return;                 // 该舱位无真实报价则跳过
+          const key = r.id+'|'+leg.tag+'|'+cname;   // 与采集脚本 history 的 key 一致
+          const hist = histAll[key] || [c.price];
+          const prev = hist.length>1 ? hist[hist.length-2] : (c.prev!=null?c.prev:null);
+          const change = (prev!=null) ? Math.round(c.price-prev) : 0; // 负=降价(好), 正=涨价
+          rows.push({
+            label:r.label, legTag:leg.tag, cabin:cname,
+            price:c.price, target:c.target, hit:!!c.hit,
+            airline:c.airline||'Google Flights', link:c.link, date:leg.date,
+            from:leg.from, to:leg.to, change, hist
+          });
+        });
+      });
+    });
+    rows.sort((a,b)=>a.price-b.price);              // 低价榜单
+    const hitCount = rows.filter(x=>x.hit).length;
+    routesEl.innerHTML = '<div class="rank-hd">按当前价从低到高 · 共 '+rows.length+' 条真实报价 · '+hitCount+' 条达标</div>';
+    listEl.innerHTML = rows.map((x,i)=>{
+      const chg = x.change;
+      const chgTxt = chg===0 ? '持平' : (chg<0 ? '↓ '+fmtMoney(-chg) : '↑ '+fmtMoney(chg));
+      const chgCls = chg<0 ? 'down' : (chg>0 ? 'up' : 'flat');
+      const spark = sparkSVG(x.hist.length>1?x.hist:[x.price,x.price], x.hit?'#0e8345':'#0b62d6');
+      const badge = x.hit ? '已达标 · 建议出手' : '未达标 · 继续监控';
+      return '<div class="monwatch '+(x.hit?'hit':'')+'">'
+        +'<div class="monwatch-h"><div class="monwatch-id">'
+        +'<b>'+(i+1)+'. '+x.label+' <span class="rank-leg">'+x.legTag+' · '+x.cabin+'</span></b>'
+        +'<span>'+x.date+' · '+x.airline+' · 目标 '+(x.target!=null?fmtMoney(x.target):'—')+'</span>'
+        +'</div></div>'
+        +'<div class="monwatch-main">'
+        +'<span class="mk">当前最优</span>'
+        +'<b style="color:'+(x.hit?'var(--green)':'var(--tx)')+'">'+fmtMoney(x.price)+'</b>'
+        +'<span>'+x.from+' → '+x.to+'</span>'
+        +(x.link?'<a class="rank-link" href="'+x.link+'" target="_blank" rel="noopener">查看航班 ↗</a>':'')
+        +'</div>'
+        +'<div class="monwatch-svg">'+spark+'</div>'
+        +'<div class="monwatch-foot">'
+        +'<span>'+badge+'</span>'
+        +'<span class="chg '+chgCls+'">24h 波动 '+chgTxt+'</span>'
+        +'</div></div>';
+    }).join('');
+    return;
+  }
+
+  // ===== 演示数据（未接入真实数据源时的兜底） =====
   routesEl.innerHTML = ROUTES.map((r,i)=>`<button class="monwatch-route ${i===state.selectedRouteIndex?'on':''}" onclick="selectRoute(${i})">${r.label}<i>${r.date.slice(5)}</i></button>`).join('');
   const route = ROUTES[state.selectedRouteIndex];
   const watch = generateWatch(route);
@@ -751,12 +803,12 @@ function swapEnds(){
   regenFlights();
 }
 
-function toggleBatch(){ showToast('组合队列功能开发中，敬请期待'); }
+function toggleBatch(){ showToast('组合队列功能在演示模式暂未启用'); }
 function platAll(v){ document.querySelectorAll('#srxChips input').forEach(cb=>cb.checked=v); updateChipCount(); }
-function switchView(){ showToast('矩阵视图开发中，敬请期待'); }
-function openHealth(){ showToast('字段健康面板开发中，敬请期待'); }
-function exportCSV(){ showToast('导出功能开发中，敬请期待'); }
-function toggleMoreFilters(){ showToast('更多筛选开发中，敬请期待'); }
+function switchView(){ showToast('矩阵视图在演示模式暂未启用'); }
+function openHealth(){ showToast('字段健康在演示模式暂未启用'); }
+function exportCSV(){ showToast('导出功能在演示模式暂未启用'); }
+function toggleMoreFilters(){ showToast('更多筛选在演示模式暂未启用'); }
 function foldMirror(){ document.getElementById('srxMirror').hidden=true; }
 
 function saveConfig(){
