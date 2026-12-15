@@ -1,180 +1,303 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>机票监控 · 实时看板</title>
-<style>
-:root{
-  --bg:#f4f6f9;--card:#fff;--ink:#0f1b2d;--mut:#6b7a8d;--line:#e3e9f0;--line2:#eef2f6;
-  --blue:#0b62d6;--green:#0e9f6e;--red:#d92d20;--amber:#c47f00;--num:"SFMono-Regular",Consolas,monospace;
-  --r:10px;--r2:8px;
-}
-html[data-theme="dark"]{--bg:#0e141c;--card:#151d27;--ink:#e8eef5;--mut:#8494a7;--line:#263342;--line2:#1e2935;--blue:#5aa0ff;--green:#3ddc97;--red:#ff6b5e;--amber:#f0b23c}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px}
-.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0b62d6,#084aab);color:#fff;display:grid;place-items:center}
-.brand h1{font-size:17px;margin:0;letter-spacing:.3px}
-.brand p{margin:2px 0 0;font-size:11px;color:var(--mut)}
-.hd-right{display:flex;align-items:center;gap:10px}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);font-weight:600}
-.live .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(14,159,110,.15)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-.seclab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--mut);margin-bottom:14px;text-transform:uppercase}
-.seclab .no{color:var(--blue);font-family:var(--num)}
-.note{background:rgba(11,98,214,.07);border:1px solid rgba(11,98,214,.18);color:var(--ink);border-radius:var(--r2);padding:11px 14px;font-size:12.5px;margin-bottom:14px}
-.note b{color:var(--blue)}
-.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
-.status .pill{background:var(--line2);border:1px solid var(--line);border-radius:99px;padding:4px 11px}
-.route{margin-bottom:16px}
-.route:last-child{margin-bottom:0}
-.route-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:12px}
-.route-hd b{font-size:16px}
-.route-hd .code{font-family:var(--num);color:var(--mut);font-size:12px}
-.route-hd .d{color:var(--mut);font-size:12px;margin-left:auto}
-.leg{margin-top:10px}
-.leg-hd{font-size:12px;color:var(--mut);margin-bottom:7px;display:flex;gap:8px;align-items:center}
-.leg-hd .badge{background:var(--line2);border-radius:5px;padding:1px 7px;font-weight:600;color:var(--ink)}
-.cabins{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.cabin{border:1px solid var(--line);border-radius:var(--r2);padding:12px;position:relative;background:var(--card)}
-.cabin.hit{border-color:var(--green);background:rgba(14,159,110,.06)}
-.cabin .cn{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
-.cabin .price{font-family:var(--num);font-size:25px;font-weight:700;letter-spacing:-1px;margin:4px 0 2px}
-.cabin.hit .price{color:var(--green)}
-.cabin .target{font-size:11.5px;color:var(--mut)}
-.cabin .target b{font-family:var(--num);color:var(--ink)}
-.cabin .meta{font-size:11px;color:var(--mut);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
-.cabin .tag{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px}
-.cabin .tag.ok{background:var(--green);color:#fff}
-.cabin .tag.wait{background:var(--line2);color:var(--mut)}
-.spark{height:34px;margin-top:8px;width:100%}
-.empty{text-align:center;color:var(--mut);padding:40px 16px}
-.empty b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
-button{cursor:pointer;font-family:inherit}
-.refresh{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600}
-.refresh:disabled{opacity:.5}
-footer{text-align:center;color:var(--mut);font-size:11px;margin-top:22px;line-height:1.8}
-footer a{color:var(--blue);text-decoration:none}
-@media(max-width:600px){
-  .wrap{padding:14px 12px 32px}
-  .brand h1{font-size:15px}
-  .cabin .price{font-size:22px}
-  .route-hd .d{margin-left:0;width:100%}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b62d6">
+  <meta name="description" content="机票价格监控工作台 - 多渠道比价、目标价提醒、趋势看板">
+  <title>机票监控台 · 工作台</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <div class="logo">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1Z"/></svg>
-      </div>
-      <div>
-        <h1>机票监控 · 实时看板</h1>
-        <p>真实票价来自 Google Flights · 马币 MYR 计价</p>
-      </div>
+  <svg class="svgdefs" aria-hidden="true"><defs>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M13 2l4 10-4 10"/><path d="M9 2L5 12l4 10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-9"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4M7 4L3 8M7 4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  </defs></svg>
+
+  <header id="hdcard">
+    <div class="hdx">
+      <span class="logo"><svg class="ic"><use href="#i-plane"/></svg></span>
+      <h1>机票监控台</h1>
     </div>
-    <div class="hd-right">
-      <span class="live"><span class="dot"></span><span id="upd">加载中…</span></span>
-      <button class="refresh" onclick="location.reload()">刷新</button>
+    <div class="hdmeta" id="hdmeta">
+      <span class="pill ok" id="pillStatus"><span>有人已达标</span></span>
+      <span id="hdUpdated">更新于 —</span>
     </div>
   </header>
 
-  <div class="note" id="note">
-    这是<b>真实数据看板</b>：GitHub 定时任务用 SerpApi 抓取 Google Flights 实时票价，达标或降价时通过 ntfy 推送到你手机。
-    数据准确性以 Google Flights 为准；低价请点航班链接到平台核实后下单。
-  </div>
+  <main class="wrap">
+    <nav id="mainnav" class="ucard" aria-label="主导航">
+      <button data-tab="monitor" class="mtab"><svg class="ic"><use href="#i-chart"/></svg> 监控</button>
+      <button data-tab="search" class="mtab active"><svg class="ic"><use href="#i-search"/></svg> 检索</button>
+      <button data-tab="config" class="mtab"><svg class="ic"><use href="#i-gear"/></svg> 配置</button>
+    </nav>
 
-  <div class="card">
-    <div class="seclab"><span class="no">01</span> 监控概览</div>
-    <div class="status" id="status">
-      <span class="pill">加载中…</span>
+    <!-- DEMO strip -->
+    <div class="demo-strip" id="demoStrip">
+      <span class="demoTag">DEMO</span>
+      <span>真实数据：Google Flights 采集 · 马币 RM · 经济/商务/头等舱 · 马来西亚常用平台</span>
+    </div>
+
+    <!-- MONITOR TAB -->
+    <section class="tab-content" id="tab-monitor">
+      <div class="ucard">
+        <div class="uhead">
+          <div class="seclab"><span class="no">01</span><span class="zh">关注航线概览</span><span class="en">WATCHLIST</span></div>
+          <button class="btn2" onclick="loadData(true)"><svg class="ic"><use href="#i-rotate"/></svg> 刷新</button>
+        </div>
+        <div class="monwatch-routes" id="monRoutes"></div>
+        <div class="monwatch-list" id="monList"></div>
+      </div>
+      <div class="ucard">
+        <div class="uhead">
+          <div class="seclab"><span class="no">02</span><span class="zh">自动更新与提醒</span><span class="en">AUTO REFRESH & ALERTS</span></div>
+          <span class="auto-badge off" id="autoBadge">未开启</span>
+        </div>
+        <div class="auto-grid">
+          <div class="auto-ctl">
+            <button class="btn2 primary" id="notifyBtn" onclick="enableNotify()">开启浏览器通知</button>
+            <button class="btn2" onclick="testNotify()">测试提醒</button>
+            <label class="flab"><input type="checkbox" id="autoEnabled" class="switch" onchange="toggleAuto()"><span>自动刷新</span></label>
+            <label class="auto-sel">间隔
+              <select id="autoInterval" onchange="saveAutoSettings()">
+                <option value="30">30 秒</option>
+                <option value="60" selected>1 分钟</option>
+                <option value="300">5 分钟</option>
+                <option value="900">15 分钟</option>
+              </select>
+            </label>
+            <label class="flab"><input type="checkbox" id="autoHit" class="switch" checked onchange="saveAutoSettings()"><span>达标提醒</span></label>
+            <label class="flab"><input type="checkbox" id="autoDrop" class="switch" checked onchange="saveAutoSettings()"><span>降价提醒</span></label>
+            <label class="auto-sel">降幅 ≥ <input type="number" id="autoThreshold" value="80" min="1" style="width:70px" onchange="saveAutoSettings()"> RM</label>
+            <div class="auto-next" id="autoNext">下次刷新 —</div>
+          </div>
+          <div class="auto-log">
+            <div class="al-hd">提醒记录 <button class="btn2 sm" onclick="clearNotifyLog()">清空</button></div>
+            <div id="notifyLog" class="al-list"></div>
+          </div>
+        </div>
+        <p class="auto-note">页面保持打开即可自动刷新；浏览器通知需要授权，且页面在后台也能提醒。（演示数据 · 非真实票价）</p>
+      </div>
+      <div class="ucard">
+        <div class="uhead">
+          <div class="seclab"><span class="no">03</span><span class="zh">14日价带</span><span class="en">PRICE BAND</span></div>
+          <div class="range-group" id="bandRange">
+            <button data-range="14" class="on">14天</button>
+            <button data-range="30">30天</button>
+          </div>
+        </div>
+        <div id="bandCharts" class="band-charts"></div>
+      </div>
+    </section>
+
+    <!-- SEARCH TAB -->
+    <section class="tab-content active" id="tab-search">
+      <div class="ucard">
+        <div class="uhead">
+          <div class="seclab"><span class="no">03</span><span class="zh">多平台实时检索</span><span class="en">MULTI-CHANNEL SEARCH</span></div>
+          <div class="srx-hero-act">
+            <button class="srx-btn" onclick="toggleProbe()" id="probeToggleBtn"><svg class="ic"><use href="#i-search"/></svg> 收起探针</button>
+            <button class="srx-btn" onclick="toggleOverview()" id="ovToggleBtn"><svg class="ic"><use href="#i-chart"/></svg> 展开概览</button>
+            <button class="srx-btn srx-more-btn" onclick="toggleMoreTools(this)" aria-expanded="false">更多工具</button>
+            <div class="srx-more-pop" id="moreToolsPop">
+              <button class="srx-btn" onclick="exportCSV()">导出 CSV</button>
+              <button class="srx-btn" onclick="openHealth()">字段健康</button>
+              <button class="srx-btn" onclick="switchView()">切换矩阵</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="srx-probe" id="srxProbe">
+          <div class="trip-toggle">
+            <button class="trip-chip on" data-trip="oneway" onclick="setTripType('oneway')">单程</button>
+            <button class="trip-chip" data-trip="round" onclick="setTripType('round')">往返</button>
+          </div>
+          <div class="srx-fields">
+            <label class="srx-field" onclick="openCityPicker('from')">
+              <span>出发 <em class="fld-hint">点击选择</em></span>
+              <input id="srxFrom" placeholder="吉隆坡 / KUL" value="吉隆坡" readonly>
+            </label>
+            <button class="srx-swap" onclick="swapEnds()" aria-label="交换"><svg class="ic"><use href="#i-swap"/></svg></button>
+            <label class="srx-field" onclick="openCityPicker('to')">
+              <span>到达 <em class="fld-hint">点击选择</em></span>
+              <input id="srxTo" placeholder="上海 / SHA" value="上海" readonly>
+            </label>
+            <label class="srx-field srx-datefield">
+              <span>去程日期</span>
+              <input type="date" id="srxDate">
+            </label>
+            <label class="srx-field srx-datefield" id="returnDateWrap" hidden>
+              <span>回程日期</span>
+              <input type="date" id="srxReturnDate" onchange="onReturnDateChange()">
+            </label>
+            <button class="go primary" onclick="runProbe()">
+              <svg class="ic"><use href="#i-search"/></svg> 实时探针
+            </button>
+            <button class="srx-batchtoggle" id="batchToggle" onclick="toggleBatch()">组合 0/4</button>
+          </div>
+
+          <div class="srx-cabinbar">
+            <span class="cb-label">舱位</span>
+            <button class="cabin-chip on" data-cabin="economy">经济舱</button>
+            <button class="cabin-chip" data-cabin="business">商务舱</button>
+            <button class="cabin-chip" data-cabin="first">头等舱</button>
+            <span class="cb-cur">马币 RM · 当前 <b id="cabinLabel">经济舱</b></span>
+          </div>
+
+          <div class="srx-airlinebar" id="legSwitch" hidden>
+            <span class="cb-label">航段</span>
+            <button class="leg-chip on" data-leg="out" onclick="setLeg('out')">去程 <span id="legOutRoute"></span></button>
+            <button class="leg-chip" data-leg="back" onclick="setLeg('back')">回程 <span id="legBackRoute"></span></button>
+          </div>
+
+          <div class="round-summary" id="roundSummary" hidden></div>
+
+          <div class="srx-airlinebar">
+            <span class="cb-label">航空公司</span>
+            <div class="airline-chips" id="airlineChips"></div>
+          </div>
+
+          <div class="srx-chips" id="srxChips">
+            <label class="srx-pchip" data-p="trip" style="--pc:#287dfa"><input type="checkbox" value="trip" checked><span class="dot"></span>Trip.com</label>
+            <label class="srx-pchip" data-p="traveloka" style="--pc:#1ba0e1"><input type="checkbox" value="traveloka" checked><span class="dot"></span>Traveloka</label>
+            <label class="srx-pchip" data-p="skyscanner" style="--pc:#0770e3"><input type="checkbox" value="skyscanner" checked><span class="dot"></span>Skyscanner</label>
+            <label class="srx-pchip" data-p="googleflights" style="--pc:#4285f4"><input type="checkbox" value="googleflights" checked><span class="dot"></span>Google Flights</label>
+            <label class="srx-pchip" data-p="hopetrip" style="--pc:#8b5cf6"><input type="checkbox" value="hopetrip"><span class="dot"></span>Hopetrip</label>
+            <label class="srx-pchip" data-p="agoda" style="--pc:#e11d48"><input type="checkbox" value="agoda"><span class="dot"></span>Agoda</label>
+            <label class="srx-pchip" data-p="klook" style="--pc:#ff5a5f"><input type="checkbox" value="klook"><span class="dot"></span>Klook</label>
+            <label class="srx-pchip" data-p="airasia" style="--pc:#dc2626"><input type="checkbox" value="airasia"><span class="dot"></span>AirAsia</label>
+          </div>
+          <div class="srx-chips-actions">
+            <button class="btn2" onclick="platAll(true)">全选</button>
+            <button class="btn2" onclick="platAll(false)">清空</button>
+            <span class="muted" id="platCount">渠道 4</span>
+          </div>
+        </div>
+
+        <div class="srx-overview" id="srxOverview" hidden>
+          <div class="ov-title">14 日出发价带</div>
+          <div class="ov-bands" id="ovBands"></div>
+        </div>
+      </div>
+
+      <div class="ucard">
+        <div class="srx-toolbar">
+          <div class="tabs" id="resultTabs">
+            <button class="on" data-tab="list">解析列表</button>
+            <button data-tab="mirror">渠道镜像</button>
+          </div>
+          <div class="srx-fltbar">
+            <input type="text" id="srxQ" placeholder="航班号 / 航司 / 中转" oninput="applyFilters()">
+            <label class="flab" title="仅看达标"><input type="checkbox" id="fonlyqual" class="switch" onchange="applyFilters()"><span>仅达标</span></label>
+            <label class="flab" title="隐藏补位"><input type="checkbox" id="fnostale" class="switch" onchange="applyFilters()"><span>隐藏补位</span></label>
+            <select id="srxSort" onchange="applyFilters()">
+              <option value="price">按价格</option>
+              <option value="dep">按起飞</option>
+              <option value="dur">按时长</option>
+            </select>
+            <button class="srx-more" onclick="toggleMoreFilters()">更多筛选</button>
+          </div>
+        </div>
+        <div class="srx-meta">
+          <span id="resultMeta">130 / 130 行 · 全部日期</span>
+          <span class="muted" id="resultSub">本轮 19:24:00 · 来源 4/8 · 同班覆盖 35</span>
+        </div>
+        <div class="srx-body" id="srxBody">
+          <div class="srx-list" id="srxList"></div>
+          <div class="srx-mirror" id="srxMirror">
+            <div class="mirror-hd">
+              <span id="mirrorTitle">原页镜像</span>
+              <button class="btn2 sm" onclick="foldMirror()">收起</button>
+            </div>
+            <div class="mirror-list" id="mirrorList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIG TAB -->
+    <section class="tab-content" id="tab-config">
+      <div class="ucard">
+        <div class="uhead">
+          <div class="seclab"><span class="no">05</span><span class="zh">配置关注航线</span><span class="en">ROUTE CONFIG</span></div>
+        </div>
+        <div class="cfg-grid">
+          <label class="cfg-field">
+            <span>用户昵称</span>
+            <input id="cfgName" value="演示用户">
+          </label>
+          <label class="cfg-field">
+            <span>直飞心理价 (RM)</span>
+            <input type="number" id="cfgDirect" value="1040">
+          </label>
+          <label class="cfg-field">
+            <span>中转心理价 (RM · 经济舱基准，其他舱位按比例换算)</span>
+            <input type="number" id="cfgTransfer" value="975">
+          </label>
+          <label class="cfg-field wide">
+            <span>航线文本（例如：吉隆坡→上海 12-04、吉隆坡→乌鲁木齐 12-13）</span>
+            <textarea id="cfgRoutes" rows="3">吉隆坡→上海 12-04、吉隆坡→乌鲁木齐 12-13/12-14</textarea>
+          </label>
+        </div>
+        <div class="cfg-actions">
+          <button class="btn2 primary" onclick="saveConfig()">保存配置</button>
+          <button class="btn2" onclick="resetConfig()">重置</button>
+        </div>
+      </div>
+
+      <div class="ucard">
+        <div class="uhead">
+          <div class="seclab"><span class="no">06</span><span class="zh">推送渠道</span><span class="en">NOTIFY CHANNELS</span></div>
+        </div>
+        <div class="cfg-channels" id="cfgChannels"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <span>GitHub · SerpApi 真实采集 · 马币 RM</span>
+    <span id="footView">视图 3-6 分栏 / 搜索 R 立即扫描</span>
+  </footer>
+
+  <!-- mobile bottom nav -->
+  <nav class="mobnav" aria-label="移动端导航">
+    <button data-tab="monitor"><svg class="ic"><use href="#i-chart"/></svg>监控</button>
+    <button data-tab="search" class="active"><svg class="ic"><use href="#i-search"/></svg>检索</button>
+    <button data-tab="config"><svg class="ic"><use href="#i-gear"/></svg>配置</button>
+  </nav>
+
+  <div class="citymask" id="cityMask" hidden>
+    <div class="citypanel">
+      <div class="cp-hd">
+        <b id="cpTitle">选择城市</b>
+        <button class="cp-x" onclick="closeCityPicker()" aria-label="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <input id="cpSearch" placeholder="搜索城市 / 三字码" oninput="renderCityGrid()">
+      <div class="cp-tabs" id="cpTabs">
+        <button data-group="domestic" class="on">国内</button>
+        <button data-group="intl">🌐 国际</button>
+        <button data-group="hot">热门</button>
+      </div>
+      <div class="cp-quick"><span>常用</span><button onclick="pickCity('PEK')">北京</button><button onclick="pickCity('SHA')">上海</button><button onclick="pickCity('KUL')">吉隆坡</button></div>
+      <div class="cp-grid" id="cpGrid"></div>
     </div>
   </div>
 
-  <div class="card" id="board">
-    <div class="seclab"><span class="no">02</span> 航线实时票价</div>
-    <div class="empty">正在读取票价数据…</div>
-  </div>
-
-  <footer>
-    数据来源 SerpApi / Google Flights · 每轮采集消耗 API 调用次数（免费额度 250 次/月）<br>
-    <a href="https://serpapi.com/google-flights-api" target="_blank">接口说明</a> ·
-    <a href="https://ntfy.sh" target="_blank">ntfy 推送</a>
-  </footer>
-</div>
-
-<script>
-function fmt(n){ return n==null?'—':'RM'+Number(n).toLocaleString('en-MY',{maximumFractionDigits:0}); }
-function spark(vals, hit){
-  const w=180,h=34,p=3;
-  if(!vals||vals.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"></svg>';
-  const mn=Math.min(...vals),mx=Math.max(...vals),sp=(mx-mn)||1;
-  const pts=vals.map((v,i)=>[p+i*(w-2*p)/(vals.length-1), h-p-((v-mn)/sp)*(h-2*p)]);
-  const d=pts.map((x,i)=>(i?'L':'M')+x[0].toFixed(1)+' '+x[1].toFixed(1)).join(' ');
-  const col=hit?'#0e9f6e':'#0b62d6';
-  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
-    '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
-}
-function render(d){
-  if(d.demo){
-    document.querySelector('.note').innerHTML='<b>界面预览（模拟数据）</b>：这是本地演示数据，用来展示看板效果。按下面 README 配置好 GitHub 后，会自动被真实票价覆盖。';
-  }
-  if(d.paused){
-    document.getElementById('status').innerHTML='<span class="pill" style="color:var(--red)">'+(d.reason||'已暂停')+'</span>';
-    document.getElementById('board').innerHTML='<div class="empty"><b>本月 API 额度已用完</b>下个自然月自动恢复采集。</div>';
-    return;
-  }
-  document.getElementById('upd').textContent='更新于 '+d.updated;
-  let hits=0, cabins=0, lowest=null;
-  (d.routes||[]).forEach(r=>r.legs.forEach(l=>Object.values(l.cabins).forEach(c=>{
-    cabins++; if(c.hit)hits++;
-    if(c.price!=null&&(lowest==null||c.price<lowest))lowest=c.price;
-  })));
-  document.getElementById('status').innerHTML=
-    '<span class="pill">航线 <b>'+(d.routes||[]).length+'</b></span>'+
-    '<span class="pill">舱位报价 <b>'+cabins+'</b></span>'+
-    '<span class="pill">达标 <b style="color:var(--green)">'+hits+'</b></span>'+
-    '<span class="pill">最低 <b>'+fmt(lowest)+'</b></span>'+
-    '<span class="pill">来源 '+d.source+'</span>';
-
-  const board=document.getElementById('board');
-  if(!d.routes||!d.routes.length){
-    board.innerHTML='<div class="empty"><b>暂无数据</b>请在 GitHub Actions 手动运行一次采集。</div>'; return;
-  }
-  board.innerHTML=d.routes.map(r=>{
-    const legs=r.legs.map(l=>{
-      const cs=Object.entries(l.cabins).map(([cn,c])=>{
-        const hit=!!c.hit, tag=hit?'<span class="tag ok">达标</span>':'<span class="tag wait">未达标</span>';
-        let delta='';
-        if(c.drop>0) delta='<span style="color:var(--green)">↓'+fmt(c.drop).replace('RM','RM')+'</span>';
-        else if(c.drop<0) delta='<span style="color:var(--red)">↑'+fmt(-c.drop)+'</span>';
-        const link=c.link?'<a href="'+c.link+'" target="_blank" style="color:var(--blue);text-decoration:none">查看航班 ↗</a>':'';
-        const hist=(window.__H||{})[r.id+'|'+l.tag+'|'+cn]||[];
-        return '<div class="cabin'+(hit?' hit':'')+'">'+tag+
-          '<div class="cn">'+cn+(c.airline?' · '+c.airline:'')+'</div>'+
-          '<div class="price">'+fmt(c.price)+'</div>'+
-          '<div class="target">目标 <b>'+fmt(c.target)+'</b> '+delta+'</div>'+
-          spark(hist,hit)+
-          '<div class="meta">'+l.date+' · '+l.from+'→'+l.to+(link?' · '+link:'')+'</div>'+
-        '</div>';
-      }).join('');
-      return '<div class="leg"><div class="leg-hd"><span class="badge">'+l.tag+'</span>'+l.from+' → '+l.to+' · '+l.date+'</div><div class="cabins">'+cs+'</div></div>';
-    }).join('');
-    return '<div class="route"><div class="route-hd"><b>'+r.label+'</b><span class="code">'+r.id+'</span></div>'+legs+'</div>';
-  }).join('');
-}
-fetch('prices.json?t='+Date.now()).then(r=>r.json()).then(d=>{
-  window.__H=d.history||{};
-  render(d);
-}).catch(e=>{
-  document.getElementById('status').innerHTML='<span class="pill" style="color:var(--red)">数据未就绪</span>';
-  document.getElementById('board').innerHTML='<div class="empty"><b>读取 prices.json 失败</b>请确认 GitHub Actions 已运行过一次，且 GitHub Pages 已从 web/ 目录发布。</div>';
-});
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
