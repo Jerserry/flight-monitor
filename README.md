@@ -19,7 +19,7 @@ flight-monitor/
 ├── config.json                 # 航线、目标价、推送设置（你要改这个）
 ├── .github/workflows/monitor.yml  # 定时配置
 ├── data/                       # 运行产生的数据
-├── web/
+├── docs/
 │   ├── index.html              # 你的实时看板页面
 │   └── prices.json             # 看板读取的数据（自动生成）
 └── README.md
@@ -117,7 +117,7 @@ git push -u origin main
 
 **启用实时看板网页**：
 1. 仓库 **Settings → Pages**
-2. Source 选 **Deploy from a branch**，分支 `main`，目录选 **`/web`**
+2. Source 选 **Deploy from a branch**，分支 `main`，目录选 **`/docs`**
 3. 保存后得到网址，如 `https://你的用户名.github.io/flight-monitor/`
 4. 这个网页会显示真实票价，手机电脑都能开
 
