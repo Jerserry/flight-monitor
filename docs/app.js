@@ -298,8 +298,15 @@ function deriveFlights(){
   if(!state.live || !realFlights.length){ state.flights=[]; state.returnFlights=[]; state.mirror=[]; return; }
   const from=state.search.from, to=state.search.to;
   const match = realFlights.filter(f=>f.from===from && f.to===to);
-  state.flights = match.filter(f=>!f.legTag || f.legTag==='去程');
-  state.returnFlights = state.tripType==='round' ? match.filter(f=>f.legTag==='回程') : [];
+  // 往返是一口价、单条代表整个来回；有往返报价时优先用它，不再拆去/回
+  const roundTrip = match.filter(f=>f.legTag==='往返');
+  if(roundTrip.length){
+    state.flights = roundTrip;
+    state.returnFlights = [];           // 价格已含回程，避免重复计
+  } else {
+    state.flights = match.filter(f=>!f.legTag || f.legTag==='去程');
+    state.returnFlights = state.tripType==='round' ? match.filter(f=>f.legTag==='回程') : [];
+  }
   state.mirror = state.flights.slice(0,10);
 }
 
@@ -337,6 +344,7 @@ function renderMonitor(){
             label:r.label, legTag:leg.tag, cabin:cname,
             price:c.price, target:c.target, hit:!!c.hit,
             airline:c.airline||'Google Flights', link:c.link, date:leg.date,
+            returnDate:leg.return_date||c.return_date||'',
             from:leg.from, to:leg.to, change, hist
           });
         });
@@ -351,15 +359,17 @@ function renderMonitor(){
       const chgCls = chg<0 ? 'down' : (chg>0 ? 'up' : 'flat');
       const spark = sparkSVG(x.hist.length>1?x.hist:[x.price,x.price], x.hit?'#0e8345':'#0b62d6');
       const badge = x.hit ? '已达标 · 建议出手' : '未达标 · 继续监控';
+      const isRT = x.legTag==='往返';
+      const dateTxt = isRT && x.returnDate ? (x.date.slice(5)+' ↔ '+x.returnDate.slice(5)) : x.date;
       return '<div class="monwatch '+(x.hit?'hit':'')+'">'
         +'<div class="monwatch-h"><div class="monwatch-id">'
         +'<b>'+(i+1)+'. '+x.label+' <span class="rank-leg">'+x.legTag+' · '+x.cabin+'</span></b>'
-        +'<span>'+x.date+' · '+x.airline+' · 目标 '+(x.target!=null?fmtMoney(x.target):'—')+'</span>'
+        +'<span>'+dateTxt+' · '+x.airline+' · 目标 '+(x.target!=null?fmtMoney(x.target):'—')+'</span>'
         +'</div></div>'
         +'<div class="monwatch-main">'
-        +'<span class="mk">当前最优</span>'
+        +'<span class="mk">'+(isRT?'往返打包价':'当前最优')+'</span>'
         +'<b style="color:'+(x.hit?'var(--green)':'var(--tx)')+'">'+fmtMoney(x.price)+'</b>'
-        +'<span>'+x.from+' → '+x.to+'</span>'
+        +'<span>'+x.from+(isRT?' ↔ ':' → ')+x.to+'</span>'
         +(x.link?'<a class="rank-link" href="'+x.link+'" target="_blank" rel="noopener">查看航班 ↗</a>':'')
         +'</div>'
         +'<div class="monwatch-svg">'+spark+'</div>'
@@ -901,6 +911,7 @@ function liveToFlights(){
           airline: c.airline || 'Google Flights',
           color: '#0b62d6',
           from: leg.from, to: leg.to, date: leg.date,
+          returnDate: leg.return_date || '',
           depTime: '--:--', arrTime: '--:--', dur: '—', cross:false,
           prices,
           th: c.target != null ? c.target : econBase,

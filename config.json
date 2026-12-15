@@ -24,6 +24,7 @@
       "from_name": "吉隆坡", "to_name": "福冈",
       "date": "2027-02-06",
       "return_date": "2027-02-13",
+      "roundtrip": true,
       "cabins": [1]
     },
     {
@@ -32,12 +33,13 @@
       "from_name": "吉隆坡", "to_name": "苏黎世",
       "date": "2027-07-03",
       "return_date": "2027-07-14",
+      "roundtrip": true,
       "cabins": [1]
     }
   ],
 
   "targets": {
-    "KUL-FUK": { "经济舱": 1000 },
-    "KUL-ZRH": { "经济舱": 1300 }
+    "KUL-FUK": { "经济舱": 2200 },
+    "KUL-ZRH": { "经济舱": 2800 }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 22:29:10",
+  "updated": "2026-12-15 22:38:52",
   "currency": "MYR",
   "source": "SerpApi · Google Flights",
   "paused": false,
@@ -9,49 +9,29 @@
       "label": "吉隆坡→福冈",
       "legs": [
         {
-          "tag": "去程",
+          "tag": "往返",
           "date": "2027-02-06",
+          "return_date": "2027-02-13",
           "from": "KUL",
           "to": "FUK",
           "cabins": {
             "经济舱": {
-              "price": 1215,
-              "target": 1000,
+              "price": 2413,
+              "target": 2200,
               "hit": false,
               "airline": "Cebu Pacific",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAyLTA2agcIARIDS1VMcgcIARIDRlVLQAFIAXABmAEC&tfu=EgIIAQ",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAyLTA2agcIARIDS1VMcgcIARIDRlVLGh4SCjIwMjctMDItMTNqBwgBEgNGVUtyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
               "level": "typical",
               "typical": [
-                580,
-                1450
+                1450,
+                2550
               ],
               "prev": null,
               "drop": null,
               "date": "2027-02-06",
+              "return_date": "2027-02-13",
               "from": "KUL",
               "to": "FUK"
-            }
-          }
-        },
-        {
-          "tag": "回程",
-          "date": "2027-02-13",
-          "from": "FUK",
-          "to": "KUL",
-          "cabins": {
-            "经济舱": {
-              "price": 934,
-              "target": 1000,
-              "hit": true,
-              "airline": "Vietjet",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAyLTEzagcIARIDRlVLcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
-              "level": "",
-              "typical": [],
-              "prev": null,
-              "drop": null,
-              "date": "2027-02-13",
-              "from": "FUK",
-              "to": "KUL"
             }
           }
         }
@@ -62,52 +42,29 @@
       "label": "吉隆坡→苏黎世",
       "legs": [
         {
-          "tag": "去程",
+          "tag": "往返",
           "date": "2027-07-03",
+          "return_date": "2027-07-14",
           "from": "KUL",
           "to": "ZRH",
           "cabins": {
             "经济舱": {
-              "price": 1554,
-              "target": 1300,
+              "price": 3063,
+              "target": 2800,
               "hit": false,
-              "airline": "Etihad",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTAzagcIARIDS1VMcgcIARIDWlJIQAFIAXABmAEC&tfu=EgIIAQ",
+              "airline": "Emirates",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTAzagcIARIDS1VMcgcIARIDWlJIGh4SCjIwMjctMDctMTRqBwgBEgNaUkhyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
               "level": "typical",
               "typical": [
-                1200,
-                1650
+                2700,
+                3800
               ],
               "prev": null,
               "drop": null,
               "date": "2027-07-03",
+              "return_date": "2027-07-14",
               "from": "KUL",
               "to": "ZRH"
-            }
-          }
-        },
-        {
-          "tag": "回程",
-          "date": "2027-07-14",
-          "from": "ZRH",
-          "to": "KUL",
-          "cabins": {
-            "经济舱": {
-              "price": 2013,
-              "target": 1300,
-              "hit": false,
-              "airline": "Pegasus",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTE0agcIARIDWlJIcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
-              "level": "low",
-              "typical": [
-                2300,
-                3300
-              ],
-              "prev": null,
-              "drop": null,
-              "date": "2027-07-14",
-              "from": "ZRH",
-              "to": "KUL"
             }
           }
         }
@@ -115,17 +72,11 @@
     }
   ],
   "history": {
-    "KUL-FUK|去程|经济舱": [
-      1215
+    "KUL-FUK|往返|经济舱": [
+      2413
     ],
-    "KUL-FUK|回程|经济舱": [
-      934
-    ],
-    "KUL-ZRH|去程|经济舱": [
-      1554
-    ],
-    "KUL-ZRH|回程|经济舱": [
-      2013
+    "KUL-ZRH|往返|经济舱": [
+      3063
     ]
   }
 }

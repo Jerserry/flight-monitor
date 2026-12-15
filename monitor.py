@@ -74,18 +74,21 @@ def fetch_lowest(cfg, route, leg, cabin):
     if not token or token.startswith("YOUR_"):
         log("!! 未设置 SERPAPI_KEY")
         return None
+    is_round = leg.get("tag") == "往返"
     params = {
         "engine": "google_flights",
         "departure_id": leg["from"],
         "arrival_id": leg["to"],
         "outbound_date": leg["date"],
-        "type": "2",                 # 单程; 往返由脚本分两段查询
+        "type": "1" if is_round else "2",   # 1=往返打包一口价, 2=单程
         "cabin_class": str(cabin),
         "currency": cfg.get("currency", "MYR"),
         "hl": cfg.get("hl", "en"),
         "gl": cfg.get("gl", "my"),
         "api_key": token,
     }
+    if is_round and leg.get("return_date"):
+        params["return_date"] = leg["return_date"]
     if cfg.get("deep_search"):
         params["deep_search"] = "true"
     try:
@@ -161,6 +164,11 @@ def send_notify(cfg, title, lines, priority="high", tags="airplane,chart_with_do
 
 # ---------- 主流程 ----------
 def build_legs(route):
+    # 往返模式: 一次查询拿往返打包价, 输出单个"往返"航段
+    if route.get("roundtrip"):
+        return [{"tag": "往返", "from": route["from"], "to": route["to"],
+                 "date": route["date"], "return_date": route.get("return_date", "")}]
+    # 单程/拆分模式: 去程 + 回程各查一次
     legs = [{"tag": "去程", "from": route["from"], "to": route["to"], "date": route["date"]}]
     if route.get("return_date"):
         legs.append({"tag": "回程", "from": route["to"], "to": route["from"],
@@ -228,6 +236,7 @@ def main():
                        "airline": res["airline"], "link": res["link"],
                        "level": res["level"], "typical": res["typical"],
                        "prev": prev, "drop": drop, "date": leg["date"],
+                       "return_date": leg.get("return_date", ""),
                        "from": leg["from"], "to": leg["to"]}
                 cabins_out[cname] = rec
                 hist.append({"t": now_str(), "p": price})
@@ -251,6 +260,7 @@ def main():
                     ]))
                 log("  %s %s %s = RM%s %s" % (label, leg["tag"], cname, price, "✅达标" if hit else ""))
             legs_out.append({"tag": leg["tag"], "date": leg["date"],
+                             "return_date": leg.get("return_date", ""),
                              "from": leg["from"], "to": leg["to"], "cabins": cabins_out})
         out["routes"].append({"id": rid, "label": label, "legs": legs_out})
         if used >= calls:
