@@ -111,6 +111,9 @@ def fetch_lowest(cfg, route, leg, cabin):
     WANT_CLASS = {1: "Economy", 2: "Premium Economy", 3: "Business", 4: "First"}
     want = WANT_CLASS.get(cabin)
 
+    # 航司偏好: route 指定了 airline 时, 只保留航段里含该航司的方案
+    want_airline = (route.get("airline") or "").strip()
+
     # 从 best_flights / other_flights 里取最低价
     best = None
     for key in ("best_flights", "other_flights"):
@@ -124,13 +127,22 @@ def fetch_lowest(cfg, route, leg, cabin):
                 classes = [s.get("travel_class", "") for s in segs]
                 if want not in classes:
                     continue
+            # 航司校验: 若 route 指定了偏好航司, 至少一段须匹配(支持混飞如 Scoot+新航)
+            if want_airline:
+                airlines = [s.get("airline", "") for s in segs]
+                if not any(want_airline.lower() in (a or "").lower() for a in airlines):
+                    continue
             airline = segs[0].get("airline", "") if segs else ""
+            if want_airline:
+                used_airlines = [a for a in (segs[0].get("airline", ""), segs[-1].get("airline", "")) if a]
+                airline = " + ".join(dict.fromkeys(used_airlines))  # 去重, 显示实际承运组合
             link = data.get("search_metadata", {}).get("google_flights_url", "")
             if best is None or p < best[0]:
                 best = (p, airline, link)
-    # price_insights 作为参考下限, 仅经济舱适用(其 lowest_price 是经济舱价)
+    # price_insights 作为参考下限, 仅经济舱且未指定航司时适用
+    # (指定航司时其 lowest_price 是全航司最低价, 会冒充成该航司价格, 造成虚假达标)
     pi = data.get("price_insights") or {}
-    if best is None and cabin == 1 and pi.get("lowest_price"):
+    if best is None and cabin == 1 and not want_airline and pi.get("lowest_price"):
         best = (pi["lowest_price"], "", data.get("search_metadata", {}).get("google_flights_url", ""))
     if best is None:
         return None

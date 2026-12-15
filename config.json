@@ -22,9 +22,10 @@
       "id": "KUL-FUK",
       "from": "KUL", "to": "FUK",
       "from_name": "吉隆坡", "to_name": "福冈",
-      "date": "2027-02-06",
-      "return_date": "2027-02-13",
+      "date": "2027-01-15",
+      "return_date": "2027-01-22",
       "roundtrip": true,
+      "airline": "Singapore Airlines",
       "cabins": [1]
     },
     {
@@ -34,12 +35,13 @@
       "date": "2027-07-03",
       "return_date": "2027-07-14",
       "roundtrip": true,
+      "airline": "Emirates",
       "cabins": [1]
     }
   ],
 
   "targets": {
-    "KUL-FUK": { "经济舱": 2200 },
+    "KUL-FUK": { "经济舱": 3500 },
     "KUL-ZRH": { "经济舱": 2800 }
   }
 }
