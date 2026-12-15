@@ -357,7 +357,7 @@ function renderMonitor(){
       const chg = x.change;
       const chgTxt = chg===0 ? '持平' : (chg<0 ? '↓ '+fmtMoney(-chg) : '↑ '+fmtMoney(chg));
       const chgCls = chg<0 ? 'down' : (chg>0 ? 'up' : 'flat');
-      const spark = sparkSVG(x.hist.length>1?x.hist:[x.price,x.price], x.hit?'#0e8345':'#0b62d6');
+      const spark = sparkSVG(x.hist.length>1?x.hist:[x.price,x.price], x.hit?'#0e8345':'#7b6fd1');
       const badge = x.hit ? '已达标 · 建议出手' : '未达标 · 继续监控';
       const isRT = x.legTag==='往返';
       const dateTxt = isRT && x.returnDate ? (x.date.slice(5)+' ↔ '+x.returnDate.slice(5)) : x.date;
@@ -386,7 +386,7 @@ function renderMonitor(){
   const route = ROUTES[state.selectedRouteIndex];
   const watch = generateWatch(route);
   const isHit = watch.best.qual;
-  const spark = sparkSVG(watch.hist, isHit?'#0e8345':'#0b62d6');
+  const spark = sparkSVG(watch.hist, isHit?'#0e8345':'#7b6fd1');
   listEl.innerHTML = `
     <div class="monwatch ${isHit?'hit':''}">
       <div class="monwatch-h">
@@ -909,7 +909,7 @@ function liveToFlights(){
         out.push({
           code: code + stableNo,
           airline: c.airline || 'Google Flights',
-          color: '#0b62d6',
+          color: '#7b6fd1',
           from: leg.from, to: leg.to, date: leg.date,
           returnDate: leg.return_date || '',
           depTime: '--:--', arrTime: '--:--', dur: '—', cross:false,
@@ -957,10 +957,9 @@ function applyLiveData(){
   const strip = document.getElementById('demoStrip');
   if(strip){
     strip.classList.remove('demo-strip');
-    strip.style.background='rgba(14,159,110,.08)';
-    strip.style.borderColor='rgba(14,159,110,.25)';
-    strip.style.color='var(--green)';
-    strip.innerHTML='<span class="demoTag" style="background:var(--green);color:#fff">LIVE</span>'+
+    strip.classList.add('live-strip');
+    strip.style.background=''; strip.style.borderColor=''; strip.style.color='';
+    strip.innerHTML='<span class="demoTag live-tag">LIVE</span>'+
       '<span>真实数据：Google Flights 采集 · 马币 RM · 更新于 '+(liveData.updated||'—')+'</span>';
   }
   renderSearch(); renderOverview(); renderMonitor(); renderBands();
@@ -988,7 +987,28 @@ function fetchLiveData(){
     .catch(e=>{ return false; });
 }
 
+/* SallerMoon · 深浅主题切换（记忆到 localStorage） */
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme==='dark'?'dark':'light');
+  const icon=document.getElementById('themeIcon');
+  if(icon) icon.setAttribute('href', theme==='dark'?'#i-sun':'#i-moon');
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', theme==='dark'?'#141024':'#f6f3fa');
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  const next=cur==='dark'?'light':'dark';
+  applyTheme(next);
+  try{ localStorage.setItem('sallermoon-theme', next); }catch(e){}
+}
+function initTheme(){
+  let saved='light';
+  try{ saved=localStorage.getItem('sallermoon-theme')||'light'; }catch(e){}
+  applyTheme(saved);
+}
+
 window.addEventListener('DOMContentLoaded', ()=>{
+  initTheme();
   init();
   renderConfigChannels();
   initAutoUI();
