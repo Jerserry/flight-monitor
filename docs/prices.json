@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 22:38:52",
+  "updated": "2026-12-15 23:08:32",
   "currency": "MYR",
   "source": "SerpApi · Google Flights",
   "paused": false,
@@ -10,26 +10,26 @@
       "legs": [
         {
           "tag": "往返",
-          "date": "2027-02-06",
-          "return_date": "2027-02-13",
+          "date": "2027-01-15",
+          "return_date": "2027-01-22",
           "from": "KUL",
           "to": "FUK",
           "cabins": {
             "经济舱": {
-              "price": 2413,
-              "target": 2200,
+              "price": 3741,
+              "target": 3500,
               "hit": false,
-              "airline": "Cebu Pacific",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAyLTA2agcIARIDS1VMcgcIARIDRlVLGh4SCjIwMjctMDItMTNqBwgBEgNGVUtyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
+              "airline": "Scoot + Singapore Airlines",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAxLTE1agcIARIDS1VMcgcIARIDRlVLGh4SCjIwMjctMDEtMjJqBwgBEgNGVUtyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
               "level": "typical",
               "typical": [
-                1450,
+                1350,
                 2550
               ],
               "prev": null,
               "drop": null,
-              "date": "2027-02-06",
-              "return_date": "2027-02-13",
+              "date": "2027-01-15",
+              "return_date": "2027-01-22",
               "from": "KUL",
               "to": "FUK"
             }
@@ -73,7 +73,7 @@
   ],
   "history": {
     "KUL-FUK|往返|经济舱": [
-      2413
+      3741
     ],
     "KUL-ZRH|往返|经济舱": [
       3063
