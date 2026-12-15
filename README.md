@@ -7,7 +7,24 @@
 3. 达标或降价时，通过 **ntfy** 推送到你的手机
 4. 把数据写回仓库，并生成一个你自己的**实时看板网页**
 
-全程免费起步（SerpApi 每月 100 次免费调用，ntfy 免费，GitHub Actions 免费）。
+全程免费起步（SerpApi 每月 250 次免费调用，ntfy 免费，GitHub Actions 免费）。
+
+---
+
+## ✅ 当前部署状态（已上线运行）
+
+| 项目 | 值 |
+|------|-----|
+| GitHub 仓库 | https://github.com/Jerserry/flight-monitor |
+| 实时看板 | https://jerserry.github.io/flight-monitor/ |
+| 定时频率 | 每天 10:00（吉隆坡时间）自动采集 |
+| 告警渠道 | ntfy，topic = `flight-kul-rioeyuj3n6t0` |
+| 手机订阅 | 装 ntfy App → 订阅上面的 topic → 低价/降价时收到推送 |
+| Secrets | `SERPAPI_KEY`、`NTFY_TOPIC` 已在 GitHub 仓库 Settings 中配置好 |
+
+看板读取 `docs/prices.json`：一旦页面顶部横幅显示绿色 **LIVE**，就是真实数据。浏览器打开后开启通知权限，也能在网页收到低价提醒。
+
+> ⚠️ **安全提醒**：部署过程中在聊天里暴露过 GitHub token 和 SerpApi key。建议配置稳定后到 GitHub **Settings → Developer settings** 撤销旧 token，到 SerpApi Dashboard **重置 API key**（重置后记得同步更新仓库 Secret）。
 
 ---
 
@@ -33,9 +50,9 @@ flight-monitor/
 2. 注册后在 Dashboard 复制你的 **API Key**（形如一串字母数字）
 3. 免费额度：**每月 100 次搜索**。每次查询一个「航线+航段+舱位」算 1 次。
 
-> ⚠️ 额度怎么算：假设你监控 1 条往返航线、经济舱，去程+回程 = 2 次/轮。
-> 每天跑 4 轮 = 8 次/天 × 30 天 = 240 次 → **会超免费额度**。
-> 建议：免费档只监控 **1~2 条航线、每天 2~3 轮**，或者升级付费套餐。
+> ⚠️ 额度怎么算：每查一个「航段+舱位」算 1 次。当前监控 2 条往返航线，
+> 去程+回程共 8 次/轮，每天 1 轮 = 8 次/天 × 30 天 = 240 次 → 刚好在 250 免费额度内。
+> 想加航线或提高频率就会超额，需要升级付费套餐。
 > 脚本内置额度保护：本月用完会自动暂停，下月自动恢复。
 
 ## 第二步：设置 ntfy 推送（手机收通知）
@@ -154,7 +171,7 @@ git push -u origin main
 
 | 项目 | 费用 |
 |------|------|
-| SerpApi | 100 次/月免费，超出需付费（约 $75/月起，按套餐） |
+| SerpApi | 250 次/月免费（免费套餐），超出需付费 |
 | GitHub Actions | 公开仓库免费 |
 | ntfy | 免费（个人用量） |
 | GitHub Pages | 免费 |
