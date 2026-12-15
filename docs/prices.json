@@ -1,127 +1,112 @@
 {
-  "updated": "2026-12-15 19:58:52",
+  "updated": "2026-12-15 22:29:10",
   "currency": "MYR",
   "source": "SerpApi · Google Flights",
   "paused": false,
   "routes": [
     {
-      "id": "KUL-SHA",
-      "label": "吉隆坡→上海",
+      "id": "KUL-FUK",
+      "label": "吉隆坡→福冈",
       "legs": [
         {
           "tag": "去程",
-          "date": "2026-12-20",
+          "date": "2027-02-06",
           "from": "KUL",
-          "to": "SHA",
+          "to": "FUK",
           "cabins": {
             "经济舱": {
-              "price": 1671,
-              "target": 900,
+              "price": 1215,
+              "target": 1000,
               "hit": false,
-              "airline": "China Southern",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTIwagcIARIDS1VMcgcIARIDU0hBQAFIAXABmAEC&tfu=EgIIAQ",
-              "level": "high",
-              "typical": [
-                830,
-                1600
-              ],
-              "prev": 1671,
-              "drop": 0,
-              "date": "2026-12-20",
-              "from": "KUL",
-              "to": "SHA"
-            },
-            "商务舱": {
-              "price": null
-            },
-            "头等舱": {
-              "price": null
-            }
-          }
-        },
-        {
-          "tag": "回程",
-          "date": "2026-12-27",
-          "from": "SHA",
-          "to": "KUL",
-          "cabins": {
-            "经济舱": {
-              "price": 1138,
-              "target": 900,
-              "hit": false,
-              "airline": "China Southern",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTI3agcIARIDU0hBcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
+              "airline": "Cebu Pacific",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAyLTA2agcIARIDS1VMcgcIARIDRlVLQAFIAXABmAEC&tfu=EgIIAQ",
               "level": "typical",
               "typical": [
                 580,
                 1450
               ],
-              "prev": 1138,
-              "drop": 0,
-              "date": "2026-12-27",
-              "from": "SHA",
+              "prev": null,
+              "drop": null,
+              "date": "2027-02-06",
+              "from": "KUL",
+              "to": "FUK"
+            }
+          }
+        },
+        {
+          "tag": "回程",
+          "date": "2027-02-13",
+          "from": "FUK",
+          "to": "KUL",
+          "cabins": {
+            "经济舱": {
+              "price": 934,
+              "target": 1000,
+              "hit": true,
+              "airline": "Vietjet",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAyLTEzagcIARIDRlVLcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
+              "level": "",
+              "typical": [],
+              "prev": null,
+              "drop": null,
+              "date": "2027-02-13",
+              "from": "FUK",
               "to": "KUL"
-            },
-            "商务舱": {
-              "price": null
-            },
-            "头等舱": {
-              "price": null
             }
           }
         }
       ]
     },
     {
-      "id": "KUL-BKK",
-      "label": "吉隆坡→曼谷",
+      "id": "KUL-ZRH",
+      "label": "吉隆坡→苏黎世",
       "legs": [
         {
           "tag": "去程",
-          "date": "2026-12-24",
+          "date": "2027-07-03",
           "from": "KUL",
-          "to": "BKK",
+          "to": "ZRH",
           "cabins": {
             "经济舱": {
-              "price": 372,
-              "target": 450,
-              "hit": true,
-              "airline": "Thai Vietjet Air",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTI0agcIARIDS1VMcgcIARIDQktLQAFIAXABmAEC&tfu=EgIIAQ",
-              "level": "low",
+              "price": 1554,
+              "target": 1300,
+              "hit": false,
+              "airline": "Etihad",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTAzagcIARIDS1VMcgcIARIDWlJIQAFIAXABmAEC&tfu=EgIIAQ",
+              "level": "typical",
               "typical": [
-                395,
-                580
+                1200,
+                1650
               ],
-              "prev": 372,
-              "drop": 0,
-              "date": "2026-12-24",
+              "prev": null,
+              "drop": null,
+              "date": "2027-07-03",
               "from": "KUL",
-              "to": "BKK"
+              "to": "ZRH"
             }
           }
         },
         {
           "tag": "回程",
-          "date": "2026-12-28",
-          "from": "BKK",
+          "date": "2027-07-14",
+          "from": "ZRH",
           "to": "KUL",
           "cabins": {
             "经济舱": {
-              "price": 434,
-              "target": 450,
-              "hit": true,
-              "airline": "Thai Vietjet Air",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTI4agcIARIDQktLcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
-              "level": "typical",
+              "price": 2013,
+              "target": 1300,
+              "hit": false,
+              "airline": "Pegasus",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTE0agcIARIDWlJIcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
+              "level": "low",
               "typical": [
-                425,
-                620
+                2300,
+                3300
               ],
-              "prev": 434,
-              "drop": 0,
-              "date": "2026-12-28",
-              "from": "BKK",
+              "prev": null,
+              "drop": null,
+              "date": "2027-07-14",
+              "from": "ZRH",
               "to": "KUL"
             }
           }
@@ -130,37 +115,17 @@
     }
   ],
   "history": {
-    "KUL-SHA|去程|经济舱": [
-      1671,
-      1671,
-      1671
+    "KUL-FUK|去程|经济舱": [
+      1215
     ],
-    "KUL-SHA|去程|商务舱": [
-      1671
+    "KUL-FUK|回程|经济舱": [
+      934
     ],
-    "KUL-SHA|去程|头等舱": [
-      1671
+    "KUL-ZRH|去程|经济舱": [
+      1554
     ],
-    "KUL-SHA|回程|经济舱": [
-      1138,
-      1138,
-      1138
-    ],
-    "KUL-SHA|回程|商务舱": [
-      1138
-    ],
-    "KUL-SHA|回程|头等舱": [
-      1138
-    ],
-    "KUL-BKK|去程|经济舱": [
-      372,
-      372,
-      372
-    ],
-    "KUL-BKK|回程|经济舱": [
-      434,
-      434,
-      434
+    "KUL-ZRH|回程|经济舱": [
+      2013
     ]
   }
 }

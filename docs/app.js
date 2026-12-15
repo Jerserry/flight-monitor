@@ -53,12 +53,12 @@ const ROUTES = [
 ];
 const CITIES = {
   KUL:'吉隆坡',SHA:'上海',PEK:'北京',CAN:'广州',SZX:'深圳',CTU:'成都',HGH:'杭州',XIY:'西安',URC:'乌鲁木齐',TAO:'青岛',XMN:'厦门',KMG:'昆明',CKG:'重庆',WUH:'武汉',CSX:'长沙',NKG:'南京',TSN:'天津',TNA:'济南',SHE:'沈阳',HRB:'哈尔滨',DLC:'大连',NNG:'南宁',FOC:'福州',HAK:'海口',SYX:'三亚',LXA:'拉萨',
-  BKK:'曼谷',SIN:'新加坡',NRT:'东京',KIX:'大阪',ICN:'首尔',LHR:'伦敦',CDG:'巴黎',SYD:'悉尼',MEL:'墨尔本',DXB:'迪拜',JFK:'纽约',LAX:'洛杉矶',CGK:'雅加达',MNL:'马尼拉',HKG:'中国香港',TPE:'中国台北',HAN:'河内',SGN:'胡志明市',KUL2:'槟城',BKI:'沙巴',KCH:'古晋',DOH:'多哈',FRA:'法兰克福',AMS:'阿姆斯特丹',IST:'伊斯坦布尔',BOM:'孟买',DEL:'新德里',CMB:'科伦坡',PVG:'上海浦东',MFM:'中国澳门'
+  BKK:'曼谷',SIN:'新加坡',NRT:'东京',KIX:'大阪',FUK:'福冈',ICN:'首尔',LHR:'伦敦',CDG:'巴黎',ZRH:'苏黎世',GVA:'日内瓦',SYD:'悉尼',MEL:'墨尔本',DXB:'迪拜',JFK:'纽约',LAX:'洛杉矶',CGK:'雅加达',MNL:'马尼拉',HKG:'中国香港',TPE:'中国台北',HAN:'河内',SGN:'胡志明市',KUL2:'槟城',BKI:'沙巴',KCH:'古晋',DOH:'多哈',FRA:'法兰克福',AMS:'阿姆斯特丹',IST:'伊斯坦布尔',BOM:'孟买',DEL:'新德里',CMB:'科伦坡',PVG:'上海浦东',MFM:'中国澳门'
 };
 const CITY_GROUPS = {
   domestic:{label:'国内', cities:['PEK','SHA','CAN','SZX','CTU','HGH','XIY','URC','TAO','XMN','KMG','CKG','WUH','CSX','NKG','TSN','TNA','SHE','HRB','DLC','NNG','FOC','HAK','SYX','LXA']},
-  intl:{label:'🌐 国际', cities:['KUL','BKI','KCH','BKK','SIN','NRT','KIX','ICN','LHR','CDG','SYD','MEL','DXB','JFK','LAX','CGK','MNL','HKG','TPE','HAN','SGN','DOH','FRA','AMS','IST','BOM','DEL','CMB','MFM']},
-  hot:{label:'热门', cities:['KUL','SHA','PEK','SIN','BKK','NRT','LHR','SYD','HKG','CAN','BKI','ICN','DXB']}
+  intl:{label:'🌐 国际', cities:['KUL','BKI','KCH','BKK','SIN','NRT','KIX','FUK','ICN','LHR','CDG','ZRH','GVA','SYD','MEL','DXB','JFK','LAX','CGK','MNL','HKG','TPE','HAN','SGN','DOH','FRA','AMS','IST','BOM','DEL','CMB','MFM']},
+  hot:{label:'热门', cities:['KUL','SHA','PEK','SIN','BKK','NRT','FUK','LHR','ZRH','SYD','HKG','CAN','BKI','ICN','DXB']}
 };
 const CITY_LIST = Object.keys(CITIES);
 
