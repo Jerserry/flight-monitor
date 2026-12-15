@@ -920,6 +920,25 @@ function applyLiveData(){
   if(!realFlights.length) return false;
   state.live = true;
   state.updated = liveData.updated || '';
+
+  // 真实数据加载后，默认选中第一条真实航线（避免检索页停在写死的演示城市）
+  const firstReal = (liveData.routes && liveData.routes[0]) || null;
+  if(firstReal){
+    const fl = firstReal.legs && firstReal.legs[0];
+    if(fl && fl.from && fl.to){
+      state.search.from = fl.from;
+      state.search.to = fl.to;
+      state.search.date = fl.date || state.search.date;
+      const fromEl=document.getElementById('srxFrom'), toEl=document.getElementById('srxTo'), dateEl=document.getElementById('srxDate');
+      if(fromEl) fromEl.value = CITIES[fl.from] || fl.from;
+      if(toEl) toEl.value = CITIES[fl.to] || fl.to;
+      if(dateEl && fl.date) dateEl.value = fl.date;
+      const backEl=document.getElementById('srxReturnDate');
+      const retLeg=(firstReal.legs||[]).find(l=>l.tag==='回程');
+      if(backEl && retLeg){ state.search.returnDate=retLeg.date; backEl.value=retLeg.date; }
+    }
+  }
+
   deriveFlights();   // 按当前检索条件从真实快照派生
   // 更新顶部时间与横幅
   const hd = document.getElementById('hdUpdated');
