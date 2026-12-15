@@ -1,0 +1,43 @@
+{
+  "currency": "MYR",
+  "hl": "en",
+  "gl": "my",
+  "monthly_quota": 100,
+  "deep_search": false,
+
+  "ntfy": {
+    "server": "https://ntfy.sh",
+    "topic": "YOUR_NTFY_TOPIC"
+  },
+
+  "notify": {
+    "on_target": true,
+    "on_drop": true,
+    "drop_abs": 80,
+    "drop_pct": 5
+  },
+
+  "routes": [
+    {
+      "id": "KUL-SHA",
+      "from": "KUL", "to": "SHA",
+      "from_name": "吉隆坡", "to_name": "上海",
+      "date": "2026-12-20",
+      "return_date": "2026-12-27",
+      "cabins": [1, 3, 4]
+    },
+    {
+      "id": "KUL-BKK",
+      "from": "KUL", "to": "BKK",
+      "from_name": "吉隆坡", "to_name": "曼谷",
+      "date": "2026-12-24",
+      "return_date": "2026-12-28",
+      "cabins": [1]
+    }
+  ],
+
+  "targets": {
+    "KUL-SHA": { "经济舱": 900, "商务舱": 2400, "头等舱": 4800 },
+    "KUL-BKK": { "经济舱": 450 }
+  }
+}

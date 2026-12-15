@@ -1,0 +1,214 @@
+{
+  "updated": "2026-12-15 19:09:51",
+  "currency": "MYR",
+  "source": "SerpApi · Google Flights",
+  "paused": false,
+  "routes": [
+    {
+      "id": "KUL-SHA",
+      "label": "吉隆坡→上海",
+      "legs": [
+        {
+          "tag": "去程",
+          "date": "2026-12-20",
+          "from": "KUL",
+          "to": "SHA",
+          "cabins": {
+            "经济舱": {
+              "price": 1000,
+              "target": 900,
+              "hit": false,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-20",
+              "from": "KUL",
+              "to": "SHA"
+            },
+            "商务舱": {
+              "price": 1050,
+              "target": 2400,
+              "hit": true,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-20",
+              "from": "KUL",
+              "to": "SHA"
+            },
+            "头等舱": {
+              "price": 1100,
+              "target": 4800,
+              "hit": true,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-20",
+              "from": "KUL",
+              "to": "SHA"
+            }
+          }
+        },
+        {
+          "tag": "回程",
+          "date": "2026-12-27",
+          "from": "SHA",
+          "to": "KUL",
+          "cabins": {
+            "经济舱": {
+              "price": 900,
+              "target": 900,
+              "hit": true,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-27",
+              "from": "SHA",
+              "to": "KUL"
+            },
+            "商务舱": {
+              "price": 880,
+              "target": 2400,
+              "hit": true,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-27",
+              "from": "SHA",
+              "to": "KUL"
+            },
+            "头等舱": {
+              "price": 870,
+              "target": 4800,
+              "hit": true,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-27",
+              "from": "SHA",
+              "to": "KUL"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "KUL-BKK",
+      "label": "吉隆坡→曼谷",
+      "legs": [
+        {
+          "tag": "去程",
+          "date": "2026-12-24",
+          "from": "KUL",
+          "to": "BKK",
+          "cabins": {
+            "经济舱": {
+              "price": 860,
+              "target": 450,
+              "hit": false,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-24",
+              "from": "KUL",
+              "to": "BKK"
+            }
+          }
+        },
+        {
+          "tag": "回程",
+          "date": "2026-12-28",
+          "from": "BKK",
+          "to": "KUL",
+          "cabins": {
+            "经济舱": {
+              "price": 850,
+              "target": 450,
+              "hit": false,
+              "airline": "模拟航空",
+              "link": "https://example.com",
+              "level": "low",
+              "typical": [
+                800,
+                1200
+              ],
+              "prev": null,
+              "drop": null,
+              "date": "2026-12-28",
+              "from": "BKK",
+              "to": "KUL"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "history": {
+    "KUL-SHA|去程|经济舱": [
+      1000
+    ],
+    "KUL-SHA|去程|商务舱": [
+      1050
+    ],
+    "KUL-SHA|去程|头等舱": [
+      1100
+    ],
+    "KUL-SHA|回程|经济舱": [
+      900
+    ],
+    "KUL-SHA|回程|商务舱": [
+      880
+    ],
+    "KUL-SHA|回程|头等舱": [
+      870
+    ],
+    "KUL-BKK|去程|经济舱": [
+      860
+    ],
+    "KUL-BKK|回程|经济舱": [
+      850
+    ]
+  }
+}

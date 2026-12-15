@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>机票监控 · 实时看板</title>
+<style>
+:root{
+  --bg:#f4f6f9;--card:#fff;--ink:#0f1b2d;--mut:#6b7a8d;--line:#e3e9f0;--line2:#eef2f6;
+  --blue:#0b62d6;--green:#0e9f6e;--red:#d92d20;--amber:#c47f00;--num:"SFMono-Regular",Consolas,monospace;
+  --r:10px;--r2:8px;
+}
+html[data-theme="dark"]{--bg:#0e141c;--card:#151d27;--ink:#e8eef5;--mut:#8494a7;--line:#263342;--line2:#1e2935;--blue:#5aa0ff;--green:#3ddc97;--red:#ff6b5e;--amber:#f0b23c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0b62d6,#084aab);color:#fff;display:grid;place-items:center}
+.brand h1{font-size:17px;margin:0;letter-spacing:.3px}
+.brand p{margin:2px 0 0;font-size:11px;color:var(--mut)}
+.hd-right{display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);font-weight:600}
+.live .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(14,159,110,.15)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.seclab{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--mut);margin-bottom:14px;text-transform:uppercase}
+.seclab .no{color:var(--blue);font-family:var(--num)}
+.note{background:rgba(11,98,214,.07);border:1px solid rgba(11,98,214,.18);color:var(--ink);border-radius:var(--r2);padding:11px 14px;font-size:12.5px;margin-bottom:14px}
+.note b{color:var(--blue)}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.status .pill{background:var(--line2);border:1px solid var(--line);border-radius:99px;padding:4px 11px}
+.route{margin-bottom:16px}
+.route:last-child{margin-bottom:0}
+.route-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:12px}
+.route-hd b{font-size:16px}
+.route-hd .code{font-family:var(--num);color:var(--mut);font-size:12px}
+.route-hd .d{color:var(--mut);font-size:12px;margin-left:auto}
+.leg{margin-top:10px}
+.leg-hd{font-size:12px;color:var(--mut);margin-bottom:7px;display:flex;gap:8px;align-items:center}
+.leg-hd .badge{background:var(--line2);border-radius:5px;padding:1px 7px;font-weight:600;color:var(--ink)}
+.cabins{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.cabin{border:1px solid var(--line);border-radius:var(--r2);padding:12px;position:relative;background:var(--card)}
+.cabin.hit{border-color:var(--green);background:rgba(14,159,110,.06)}
+.cabin .cn{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.cabin .price{font-family:var(--num);font-size:25px;font-weight:700;letter-spacing:-1px;margin:4px 0 2px}
+.cabin.hit .price{color:var(--green)}
+.cabin .target{font-size:11.5px;color:var(--mut)}
+.cabin .target b{font-family:var(--num);color:var(--ink)}
+.cabin .meta{font-size:11px;color:var(--mut);margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.cabin .tag{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px}
+.cabin .tag.ok{background:var(--green);color:#fff}
+.cabin .tag.wait{background:var(--line2);color:var(--mut)}
+.spark{height:34px;margin-top:8px;width:100%}
+.empty{text-align:center;color:var(--mut);padding:40px 16px}
+.empty b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+button{cursor:pointer;font-family:inherit}
+.refresh{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.refresh:disabled{opacity:.5}
+footer{text-align:center;color:var(--mut);font-size:11px;margin-top:22px;line-height:1.8}
+footer a{color:var(--blue);text-decoration:none}
+@media(max-width:600px){
+  .wrap{padding:14px 12px 32px}
+  .brand h1{font-size:15px}
+  .cabin .price{font-size:22px}
+  .route-hd .d{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1Z"/></svg>
+      </div>
+      <div>
+        <h1>机票监控 · 实时看板</h1>
+        <p>真实票价来自 Google Flights · 马币 MYR 计价</p>
+      </div>
+    </div>
+    <div class="hd-right">
+      <span class="live"><span class="dot"></span><span id="upd">加载中…</span></span>
+      <button class="refresh" onclick="location.reload()">刷新</button>
+    </div>
+  </header>
+
+  <div class="note" id="note">
+    这是<b>真实数据看板</b>：GitHub 定时任务用 SerpApi 抓取 Google Flights 实时票价，达标或降价时通过 ntfy 推送到你手机。
+    数据准确性以 Google Flights 为准；低价请点航班链接到平台核实后下单。
+  </div>
+
+  <div class="card">
+    <div class="seclab"><span class="no">01</span> 监控概览</div>
+    <div class="status" id="status">
+      <span class="pill">加载中…</span>
+    </div>
+  </div>
+
+  <div class="card" id="board">
+    <div class="seclab"><span class="no">02</span> 航线实时票价</div>
+    <div class="empty">正在读取票价数据…</div>
+  </div>
+
+  <footer>
+    数据来源 SerpApi / Google Flights · 每轮采集消耗 API 调用次数（免费额度 100 次/月）<br>
+    <a href="https://serpapi.com/google-flights-api" target="_blank">接口说明</a> ·
+    <a href="https://ntfy.sh" target="_blank">ntfy 推送</a>
+  </footer>
+</div>
+
+<script>
+function fmt(n){ return n==null?'—':'RM'+Number(n).toLocaleString('en-MY',{maximumFractionDigits:0}); }
+function spark(vals, hit){
+  const w=180,h=34,p=3;
+  if(!vals||vals.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"></svg>';
+  const mn=Math.min(...vals),mx=Math.max(...vals),sp=(mx-mn)||1;
+  const pts=vals.map((v,i)=>[p+i*(w-2*p)/(vals.length-1), h-p-((v-mn)/sp)*(h-2*p)]);
+  const d=pts.map((x,i)=>(i?'L':'M')+x[0].toFixed(1)+' '+x[1].toFixed(1)).join(' ');
+  const col=hit?'#0e9f6e':'#0b62d6';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+function render(d){
+  if(d.demo){
+    document.querySelector('.note').innerHTML='<b>界面预览（模拟数据）</b>：这是本地演示数据，用来展示看板效果。按下面 README 配置好 GitHub 后，会自动被真实票价覆盖。';
+  }
+  if(d.paused){
+    document.getElementById('status').innerHTML='<span class="pill" style="color:var(--red)">'+(d.reason||'已暂停')+'</span>';
+    document.getElementById('board').innerHTML='<div class="empty"><b>本月 API 额度已用完</b>下个自然月自动恢复采集。</div>';
+    return;
+  }
+  document.getElementById('upd').textContent='更新于 '+d.updated;
+  let hits=0, cabins=0, lowest=null;
+  (d.routes||[]).forEach(r=>r.legs.forEach(l=>Object.values(l.cabins).forEach(c=>{
+    cabins++; if(c.hit)hits++;
+    if(c.price!=null&&(lowest==null||c.price<lowest))lowest=c.price;
+  })));
+  document.getElementById('status').innerHTML=
+    '<span class="pill">航线 <b>'+(d.routes||[]).length+'</b></span>'+
+    '<span class="pill">舱位报价 <b>'+cabins+'</b></span>'+
+    '<span class="pill">达标 <b style="color:var(--green)">'+hits+'</b></span>'+
+    '<span class="pill">最低 <b>'+fmt(lowest)+'</b></span>'+
+    '<span class="pill">来源 '+d.source+'</span>';
+
+  const board=document.getElementById('board');
+  if(!d.routes||!d.routes.length){
+    board.innerHTML='<div class="empty"><b>暂无数据</b>请在 GitHub Actions 手动运行一次采集。</div>'; return;
+  }
+  board.innerHTML=d.routes.map(r=>{
+    const legs=r.legs.map(l=>{
+      const cs=Object.entries(l.cabins).map(([cn,c])=>{
+        const hit=!!c.hit, tag=hit?'<span class="tag ok">达标</span>':'<span class="tag wait">未达标</span>';
+        let delta='';
+        if(c.drop>0) delta='<span style="color:var(--green)">↓'+fmt(c.drop).replace('RM','RM')+'</span>';
+        else if(c.drop<0) delta='<span style="color:var(--red)">↑'+fmt(-c.drop)+'</span>';
+        const link=c.link?'<a href="'+c.link+'" target="_blank" style="color:var(--blue);text-decoration:none">查看航班 ↗</a>':'';
+        const hist=(window.__H||{})[r.id+'|'+l.tag+'|'+cn]||[];
+        return '<div class="cabin'+(hit?' hit':'')+'">'+tag+
+          '<div class="cn">'+cn+(c.airline?' · '+c.airline:'')+'</div>'+
+          '<div class="price">'+fmt(c.price)+'</div>'+
+          '<div class="target">目标 <b>'+fmt(c.target)+'</b> '+delta+'</div>'+
+          spark(hist,hit)+
+          '<div class="meta">'+l.date+' · '+l.from+'→'+l.to+(link?' · '+link:'')+'</div>'+
+        '</div>';
+      }).join('');
+      return '<div class="leg"><div class="leg-hd"><span class="badge">'+l.tag+'</span>'+l.from+' → '+l.to+' · '+l.date+'</div><div class="cabins">'+cs+'</div></div>';
+    }).join('');
+    return '<div class="route"><div class="route-hd"><b>'+r.label+'</b><span class="code">'+r.id+'</span></div>'+legs+'</div>';
+  }).join('');
+}
+fetch('prices.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  window.__H=d.history||{};
+  render(d);
+}).catch(e=>{
+  document.getElementById('status').innerHTML='<span class="pill" style="color:var(--red)">数据未就绪</span>';
+  document.getElementById('board').innerHTML='<div class="empty"><b>读取 prices.json 失败</b>请确认 GitHub Actions 已运行过一次，且 GitHub Pages 已从 web/ 目录发布。</div>';
+});
+</script>
+</body>
+</html>
