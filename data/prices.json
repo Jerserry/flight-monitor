@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 19:09:51",
+  "updated": "2026-12-15 19:56:38",
   "currency": "MYR",
   "source": "SerpApi · Google Flights",
   "paused": false,
@@ -15,55 +15,27 @@
           "to": "SHA",
           "cabins": {
             "经济舱": {
-              "price": 1000,
+              "price": 1671,
               "target": 900,
               "hit": false,
-              "airline": "模拟航空",
-              "link": "https://example.com",
-              "level": "low",
+              "airline": "China Southern",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTIwagcIARIDS1VMcgcIARIDU0hBQAFIAXABmAEC&tfu=EgIIAQ",
+              "level": "high",
               "typical": [
-                800,
-                1200
+                830,
+                1600
               ],
-              "prev": null,
-              "drop": null,
+              "prev": 1671,
+              "drop": 0,
               "date": "2026-12-20",
               "from": "KUL",
               "to": "SHA"
             },
             "商务舱": {
-              "price": 1050,
-              "target": 2400,
-              "hit": true,
-              "airline": "模拟航空",
-              "link": "https://example.com",
-              "level": "low",
-              "typical": [
-                800,
-                1200
-              ],
-              "prev": null,
-              "drop": null,
-              "date": "2026-12-20",
-              "from": "KUL",
-              "to": "SHA"
+              "price": null
             },
             "头等舱": {
-              "price": 1100,
-              "target": 4800,
-              "hit": true,
-              "airline": "模拟航空",
-              "link": "https://example.com",
-              "level": "low",
-              "typical": [
-                800,
-                1200
-              ],
-              "prev": null,
-              "drop": null,
-              "date": "2026-12-20",
-              "from": "KUL",
-              "to": "SHA"
+              "price": null
             }
           }
         },
@@ -74,55 +46,27 @@
           "to": "KUL",
           "cabins": {
             "经济舱": {
-              "price": 900,
+              "price": 1138,
               "target": 900,
-              "hit": true,
-              "airline": "模拟航空",
-              "link": "https://example.com",
-              "level": "low",
+              "hit": false,
+              "airline": "China Southern",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTI3agcIARIDU0hBcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
+              "level": "typical",
               "typical": [
-                800,
-                1200
+                580,
+                1450
               ],
-              "prev": null,
-              "drop": null,
+              "prev": 1138,
+              "drop": 0,
               "date": "2026-12-27",
               "from": "SHA",
               "to": "KUL"
             },
             "商务舱": {
-              "price": 880,
-              "target": 2400,
-              "hit": true,
-              "airline": "模拟航空",
-              "link": "https://example.com",
-              "level": "low",
-              "typical": [
-                800,
-                1200
-              ],
-              "prev": null,
-              "drop": null,
-              "date": "2026-12-27",
-              "from": "SHA",
-              "to": "KUL"
+              "price": null
             },
             "头等舱": {
-              "price": 870,
-              "target": 4800,
-              "hit": true,
-              "airline": "模拟航空",
-              "link": "https://example.com",
-              "level": "low",
-              "typical": [
-                800,
-                1200
-              ],
-              "prev": null,
-              "drop": null,
-              "date": "2026-12-27",
-              "from": "SHA",
-              "to": "KUL"
+              "price": null
             }
           }
         }
@@ -139,18 +83,18 @@
           "to": "BKK",
           "cabins": {
             "经济舱": {
-              "price": 860,
+              "price": 372,
               "target": 450,
-              "hit": false,
-              "airline": "模拟航空",
-              "link": "https://example.com",
+              "hit": true,
+              "airline": "Thai Vietjet Air",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTI0agcIARIDS1VMcgcIARIDQktLQAFIAXABmAEC&tfu=EgIIAQ",
               "level": "low",
               "typical": [
-                800,
-                1200
+                395,
+                580
               ],
-              "prev": null,
-              "drop": null,
+              "prev": 372,
+              "drop": 0,
               "date": "2026-12-24",
               "from": "KUL",
               "to": "BKK"
@@ -164,18 +108,18 @@
           "to": "KUL",
           "cabins": {
             "经济舱": {
-              "price": 850,
+              "price": 434,
               "target": 450,
-              "hit": false,
-              "airline": "模拟航空",
-              "link": "https://example.com",
-              "level": "low",
+              "hit": true,
+              "airline": "Thai Vietjet Air",
+              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI2LTEyLTI4agcIARIDQktLcgcIARIDS1VMQAFIAXABmAEC&tfu=EgIIAQ",
+              "level": "typical",
               "typical": [
-                800,
-                1200
+                425,
+                620
               ],
-              "prev": null,
-              "drop": null,
+              "prev": 434,
+              "drop": 0,
               "date": "2026-12-28",
               "from": "BKK",
               "to": "KUL"
@@ -187,28 +131,40 @@
   ],
   "history": {
     "KUL-SHA|去程|经济舱": [
-      1000
+      1000,
+      1671,
+      1671
     ],
     "KUL-SHA|去程|商务舱": [
-      1050
+      1050,
+      1671
     ],
     "KUL-SHA|去程|头等舱": [
-      1100
+      1100,
+      1671
     ],
     "KUL-SHA|回程|经济舱": [
-      900
+      900,
+      1138,
+      1138
     ],
     "KUL-SHA|回程|商务舱": [
-      880
+      880,
+      1138
     ],
     "KUL-SHA|回程|头等舱": [
-      870
+      870,
+      1138
     ],
     "KUL-BKK|去程|经济舱": [
-      860
+      860,
+      372,
+      372
     ],
     "KUL-BKK|回程|经济舱": [
-      850
+      850,
+      434,
+      434
     ]
   }
 }

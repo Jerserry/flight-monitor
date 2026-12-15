@@ -102,22 +102,32 @@ def fetch_lowest(cfg, route, leg, cabin):
         log("  API 错误:", data["error"])
         return None
 
+    # 注意: 免费档 SerpApi 会忽略 cabin_class 参数, 所有舱位都返回经济舱结果。
+    # 因此按返回结果里每段航班的真实 travel_class 过滤, 避免用经济舱价格
+    # 冒充商务舱/头等舱, 造成虚假的"达标"提醒。
+    WANT_CLASS = {1: "Economy", 2: "Premium Economy", 3: "Business", 4: "First"}
+    want = WANT_CLASS.get(cabin)
+
     # 从 best_flights / other_flights 里取最低价
     best = None
     for key in ("best_flights", "other_flights"):
         for f in data.get(key, []) or []:
             p = f.get("price")
-            if isinstance(p, (int, float)) and p > 0:
-                airline = ""
-                segs = f.get("flights") or []
-                if segs:
-                    airline = segs[0].get("airline", "")
-                link = data.get("search_metadata", {}).get("google_flights_url", "")
-                if best is None or p < best[0]:
-                    best = (p, airline, link)
-    # price_insights 作为参考下限
+            if not (isinstance(p, (int, float)) and p > 0):
+                continue
+            segs = f.get("flights") or []
+            # 舱位校验: 若指定了目标舱位, 结果中必须至少有一段的实际舱位匹配
+            if want:
+                classes = [s.get("travel_class", "") for s in segs]
+                if want not in classes:
+                    continue
+            airline = segs[0].get("airline", "") if segs else ""
+            link = data.get("search_metadata", {}).get("google_flights_url", "")
+            if best is None or p < best[0]:
+                best = (p, airline, link)
+    # price_insights 作为参考下限, 仅经济舱适用(其 lowest_price 是经济舱价)
     pi = data.get("price_insights") or {}
-    if best is None and pi.get("lowest_price"):
+    if best is None and cabin == 1 and pi.get("lowest_price"):
         best = (pi["lowest_price"], "", data.get("search_metadata", {}).get("google_flights_url", ""))
     if best is None:
         return None
