@@ -149,17 +149,15 @@ function generateFlights(from,to,date){
   return out.sort((a,b)=>priceOf(a)-priceOf(b));
 }
 
+// 价带数据：只从真实采集历史读取，不再生成随机价格
 function generateBand(route, days=14){
-  const r=seededRand(route.from+route.to+state.cabin);
-  const base=toMYR(1300+Math.floor(r()*800)) * cabin().mult;
-  const arr=[];
-  const d=new Date(route.date);
-  for(let i=0;i<days;i++){
-    const cd=new Date(d); cd.setDate(cd.getDate()+i);
-    const iso=cd.toISOString().split('T')[0];
-    arr.push({date:iso, price: base + rand(-130,390) + Math.floor(r()*100)});
+  const cname = cabin().label;                       // 经济舱/商务舱/头等舱
+  const key = route.id ? route.id+'|去程|'+cname : route.from+'-'+route.to+'|去程|'+cname;
+  const hist = (state.live && liveData && liveData.history && liveData.history[key]) || [];
+  if(!hist.length){
+    return [{date:route.date||'', price:null, empty:true}];  // 无真实历史：占位提示
   }
-  return arr;
+  return hist.slice(-days).map((p,i)=>({date:'采样'+(i+1), price:p}));
 }
 
 function generateWatch(route){
@@ -229,24 +227,19 @@ function switchTab(tab){
 }
 
 function loadData(refresh=false){
-  const route = ROUTES[state.selectedRouteIndex];
-  state.search.from = route.from; state.search.to = route.to; state.search.date = route.date;
-  state.flights = generateFlights(route.from, route.to, route.date);
-  state.mirror = state.flights.slice(0,10);
-  if(state.tripType==='round'){
-    state.search.returnDate = state.search.returnDate || addDays(route.date,7);
-    state.returnFlights = generateFlights(route.to, route.from, state.search.returnDate);
-  } else state.returnFlights=[];
-  document.getElementById('srxFrom').value = CITIES[route.from]||route.from;
-  document.getElementById('srxTo').value = CITIES[route.to]||route.to;
-  document.getElementById('srxDate').value = route.date;
-  const rd=document.getElementById('srxReturnDate'); if(rd) rd.value=state.search.returnDate;
+  if(state.live && liveData){
+    // 真实模式：直接从最新快照派生，不再生成任何假数据
+    deriveFlights();
+    document.getElementById('hdUpdated').textContent = '真实数据 · '+state.updated;
+  } else {
+    // 真实数据尚未加载：留空，不用演示数据冒充
+    state.flights=[]; state.returnFlights=[]; state.mirror=[];
+  }
   updateTripUI();
-  document.getElementById('hdUpdated').textContent = '更新于 '+state.updated;
   renderSearch();
   renderOverview();
   renderMonitor();
-  if(refresh) showToast('已刷新');
+  if(refresh) showToast(state.live?'已读取最新真实数据':'等待真实数据加载');
 }
 
 function addDays(iso, n){
@@ -297,18 +290,28 @@ function setLeg(leg){
   renderSearch();
 }
 
+// 真实快照主数据（由 liveToFlights 生成），所有检索/筛选只从这里派生，不再随机造数据
+let realFlights = [];
+
+// 从真实快照按当前检索条件派生航班；无真实数据则留空，不造假
+function deriveFlights(){
+  if(!state.live || !realFlights.length){ state.flights=[]; state.returnFlights=[]; state.mirror=[]; return; }
+  const from=state.search.from, to=state.search.to;
+  const match = realFlights.filter(f=>f.from===from && f.to===to);
+  state.flights = match.filter(f=>!f.legTag || f.legTag==='去程');
+  state.returnFlights = state.tripType==='round' ? match.filter(f=>f.legTag==='回程') : [];
+  state.mirror = state.flights.slice(0,10);
+}
+
 function regenFlights(){
-  state.flights = generateFlights(state.search.from, state.search.to, state.search.date);
-  if(state.tripType==='round') state.returnFlights = generateFlights(state.search.to, state.search.from, state.search.returnDate);
-  else state.returnFlights=[];
-  state.mirror=state.flights.slice(0,10);
+  deriveFlights();
   renderSearch(); renderOverview(); renderMonitor(); renderBands();
 }
 
 function onReturnDateChange(){
   state.search.returnDate=document.getElementById('srxReturnDate').value;
   if(state.tripType==='round' && state.search.returnDate){
-    state.returnFlights=generateFlights(state.search.to,state.search.from,state.search.returnDate);
+    deriveFlights();
     renderSearch();
   }
 }
@@ -410,29 +413,46 @@ function sparkSVG(data,color){
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${w-pad}" cy="${h-pad-((last-min)/(max-min||1))*(h-pad*2)}" r="2.5" fill="${color}"/><line x1="${pad}" y1="${h-pad-((avg-min)/(max-min||1))*(h-pad*2)}" x2="${w-pad}" y2="${h-pad-((avg-min)/(max-min||1))*(h-pad*2)}" stroke="${color}" stroke-opacity=".25" stroke-dasharray="3 2"/></svg>`;
 }
 
+// 由真实快照生成航线列表（去重），供价带/概览使用
+function realRoutes(){
+  if(!state.live || !liveData || !liveData.routes) return ROUTES;
+  return liveData.routes.map(r=>({
+    id:r.id, label:r.label,
+    from:(r.legs[0]||{}).from||'', to:(r.legs[0]||{}).to||'',
+    date:(r.legs[0]||{}).date||''
+  }));
+}
+
 function renderBands(){
   const days = document.querySelector('#bandRange button.on')?.dataset.range==='30'?30:14;
   const charts = document.getElementById('bandCharts');
   if(!charts) return;
-  charts.innerHTML = ROUTES.slice(0,4).map(r=>{
+  const routes = state.live ? realRoutes() : [];
+  if(!routes.length){
+    charts.innerHTML = '<div class="muted" style="padding:14px;font-size:12px">等待真实数据采集后显示价带</div>';
+    return;
+  }
+  charts.innerHTML = routes.map((r,idx)=>{
     const data=generateBand(r,days);
-    const min=Math.min(...data.map(d=>d.price));
-    return `<div class="band-card"><div class="tt"><span>${r.label}</span><span class="muted">最低 ${fmtMoney(min)}</span></div><canvas id="band-${r.from}-${r.to}"></canvas></div>`;
+    const valid=data.filter(d=>d.price!=null);
+    const min=valid.length?Math.min(...valid.map(d=>d.price)):null;
+    return `<div class="band-card"><div class="tt"><span>${r.label}</span><span class="muted">${min!=null?'最低 '+fmtMoney(min):'历史采集中'}</span></div><canvas id="band-${idx}"></canvas></div>`;
   }).join('');
   requestAnimationFrame(()=>{
-    ROUTES.slice(0,4).forEach(r=>drawBandCanvas(r,days));
+    routes.forEach((r,idx)=>drawBandCanvas(r,days,idx));
   });
 }
 
-function drawBandCanvas(route,days){
-  const canvas=document.getElementById(`band-${route.from}-${route.to}`);
+function drawBandCanvas(route,days,idx){
+  const canvas=document.getElementById(`band-${idx!=null?idx:route.from+'-'+route.to}`);
   if(!canvas) return;
+  const data=generateBand(route,days).filter(d=>d.price!=null);
+  if(!data.length) return;
   const rect=canvas.getBoundingClientRect();
   const dpr=Math.min(window.devicePixelRatio||1,2);
   canvas.width=(rect.width||280)*dpr; canvas.height=90*dpr;
   const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
   const w=canvas.width/dpr,h=canvas.height/dpr;
-  const data=generateBand(route,days);
   const min=Math.min(...data.map(d=>d.price)),max=Math.max(...data.map(d=>d.price));
   const pad={l:28,r:8,t:10,b:20};
   const bw=(w-pad.l-pad.r)/days;
@@ -483,7 +503,9 @@ function renderSearch(){
   if(sort==='dur') data.sort((a,b)=>parseInt(a.dur)-parseInt(b.dur));
   const legTxt = state.tripType==='round' ? (isBack?'回程':'去程')+' · ' : '';
   meta.textContent = `${data.length} / ${source.length} 行 · ${cabin().label} · ${legTxt}${isBack?state.search.returnDate.slice(5):state.search.date.slice(5)}`;
-  sub.textContent = `本轮 ${state.updated.slice(11,19)} · 来源 ${state.search.chips.length}/${Object.keys(PLATFORMS).length} · 同班覆盖 ${Math.floor(source.length/3.5)}`;
+  sub.textContent = state.live
+    ? `真实快照 · 来源 Google Flights（SerpApi）· 更新 ${state.updated.slice(11,19)}`
+    : `等待真实数据采集`;
   renderRoundSummary();
   list.innerHTML = data.map(f=>{
     const price = priceOf(f), th = thOf(f), qual = qualOf(f);
@@ -547,12 +569,16 @@ function renderSearch(){
 function renderOverview(){
   const el = document.getElementById('ovBands');
   if(!el) return;
-  const route = ROUTES[state.selectedRouteIndex];
+  const route = realRoutes()[state.selectedRouteIndex] || ROUTES[state.selectedRouteIndex];
   const data = generateBand(route,14);
+  if(data.length===1 && data[0].empty){
+    el.innerHTML = '<div class="muted" style="padding:12px;font-size:12px">该航线暂无足够真实历史采样，随每日采集逐步累积</div>';
+    return;
+  }
   const min = Math.min(...data.map(d=>d.price));
   el.innerHTML = data.map(d=>`
     <div class="ov-day ${d.price===min?'best':''}">
-      <div class="d">${d.date.slice(5)}</div>
+      <div class="d">${d.date.slice(0,5)}</div>
       <div class="p">${fmtMoney(d.price).replace('RM ','')}</div>
     </div>
   `).join('');
@@ -714,34 +740,31 @@ function renderNotifyLog(){
 function clearNotifyLog(){ autoCfg.log=[]; saveAutoCfg(); renderNotifyLog(); showToast('提醒记录已清空'); }
 
 function doAutoRefresh(){
+  // 真实模式：重新读取 GitHub 上的真实快照（数据由后台 SerpApi 定时采集写入），不本地造价
   priceTick++;
-  const route = ROUTES[state.selectedRouteIndex];
-  const before = state.flights.map(f=>({code:f.code, price:priceOf(f), qual:qualOf(f)}));
-  state.flights = generateFlights(state.search.from,state.search.to,state.search.date);
-  if(state.tripType==='round') state.returnFlights = generateFlights(state.search.to,state.search.from,state.search.returnDate);
-  state.mirror = state.flights.slice(0,10);
-  state.updated = new Date().toISOString().replace('T',' ').slice(0,19);
-  renderSearch(); renderOverview(); renderMonitor(); renderBands();
   nextRefreshAt = Date.now()+autoCfg.interval*1000;
-
-  const cabName=cabin().label;
-  const key=route.from+'|'+route.to+'|'+state.cabin;
-  autoCfg.lowest = autoCfg.lowest||{};
-  const alerts=[];
-  state.flights.forEach((f,i)=>{
-    const b=before[i]; if(!b) return;
-    const p=priceOf(f), q=qualOf(f);
-    const id=f.code+'|'+state.cabin;
-    if(autoCfg.hit && q && !b.qual) alerts.push({k:'hit',t:`${route.label} ${cabName}达标`,b:`${f.code} ${fmtMoney(p)} ≤ 目标 ${fmtMoney(thOf(f))}`});
-    if(autoCfg.drop && b.price-p>=autoCfg.threshold) alerts.push({k:'drop',t:`${route.label} 降价提醒`,b:`${f.code} ${fmtMoney(b.price)} → ${fmtMoney(p)}（降 ${fmtMoney(b.price-p)}）`});
-    if(!autoCfg.lowest[id] || p<autoCfg.lowest[id]){
-      autoCfg.lowest[id]=p;
-      if(b.price && p<b.price) alerts.push({k:'low',t:`${route.label} 新低价`,b:`${f.code} ${cabName} ${fmtMoney(p)}`});
-    }
+  const before = {};
+  realFlights.forEach(f=>{ before[f.code+'|'+f.liveCabin]=priceOf(f); });
+  fetchLiveData().then(changed=>{
+    if(!changed){ showToast('数据未变化'); return; }
+    deriveFlights();
+    renderSearch(); renderOverview(); renderMonitor(); renderBands();
+    const alerts=[];
+    state.flights.forEach(f=>{
+      const id=f.code+'|'+f.liveCabin, p=priceOf(f), b=before[id];
+      const key = f.routeId;
+      if(autoCfg.hit && qualOf(f) && b!=null) alerts.push({k:'hit',t:`${f.label||key} ${cabin().label}达标`,b:`${fmtMoney(p)} ≤ 目标 ${fmtMoney(thOf(f))}`});
+      if(autoCfg.drop && b!=null && b-p>=autoCfg.threshold) alerts.push({k:'drop',t:`${f.label||key} 降价提醒`,b:`${fmtMoney(b)} → ${fmtMoney(p)}（降 ${fmtMoney(b-p)}）`});
+    });
+    autoCfg.lowest = autoCfg.lowest||{};
+    state.flights.forEach(f=>{
+      const id=f.code+'|'+f.liveCabin, p=priceOf(f);
+      if(!autoCfg.lowest[id] || p<autoCfg.lowest[id]) autoCfg.lowest[id]=p;
+    });
+    saveAutoCfg();
+    alerts.slice(0,3).forEach(a=>fireNotification(a.t,a.b,a.k));
+    if(!alerts.length) showToast('已读取最新真实数据');
   });
-  saveAutoCfg();
-  alerts.slice(0,3).forEach(a=>fireNotification(a.t,a.b,a.k));
-  if(!alerts.length) showToast('价格已自动更新');
 }
 
 function applyFilters(){ renderSearch(); }
@@ -776,6 +799,7 @@ function toggleMoreTools(btn){
 }
 
 function runProbe(){
+  if(!state.live){ showToast('真实数据尚未加载，请稍候'); return; }
   const from=document.getElementById('srxFrom').value, to=document.getElementById('srxTo').value, date=document.getElementById('srxDate').value;
   if(!date){ showToast('请选择去程日期'); return; }
   state.search.from = Object.keys(CITIES).find(k=>CITIES[k]===from)||from;
@@ -786,13 +810,11 @@ function runProbe(){
     if(rd && rd < date){ showToast('回程日期不能早于去程'); return; }
     state.search.returnDate=rd||addDays(date,7);
     document.getElementById('srxReturnDate').value=state.search.returnDate;
-    state.returnFlights = generateFlights(state.search.to, state.search.from, state.search.returnDate);
-  } else state.returnFlights=[];
-  state.flights = generateFlights(state.search.from, state.search.to, date);
-  state.mirror = state.flights.slice(0,10);
-  state.updated = new Date().toISOString().replace('T',' ').slice(0,19);
+  }
+  deriveFlights();
   renderSearch(); renderOverview();
-  showToast(state.tripType==='round'?'去程/回程已更新':'探针已更新');
+  const n = state.flights.length + state.returnFlights.length;
+  showToast(n ? ('真实快照命中 '+n+' 条报价') : '该航线暂无真实采集数据（仅监控已配置航线）');
 }
 
 function swapEnds(){
@@ -872,8 +894,10 @@ function liveToFlights(){
         });
         prices[ck] = base;
         const code = (c.airline||'FL').replace(/[^A-Za-z]/g,'').substring(0,2).toUpperCase() || 'FL';
+        // 稳定编号：同一航段+舱位固定，便于刷新前后对比与降价判断
+        const stableNo = seed(r.id+'|'+leg.tag+'|'+cn) % 9000 + 1000;
         out.push({
-          code: code + Math.floor(Math.random()*9000+1000),
+          code: code + stableNo,
           airline: c.airline || 'Google Flights',
           color: '#0b62d6',
           from: leg.from, to: leg.to, date: leg.date,
@@ -893,13 +917,10 @@ function liveToFlights(){
 }
 
 function applyLiveData(){
-  const flights = liveToFlights();
-  if(!flights) return false;
-  state.flights = flights;
-  state.mirror = flights.slice(0,10);
-  state.returnFlights = [];
+  if(!realFlights.length) return false;
   state.live = true;
   state.updated = liveData.updated || '';
+  deriveFlights();   // 按当前检索条件从真实快照派生
   // 更新顶部时间与横幅
   const hd = document.getElementById('hdUpdated');
   if(hd) hd.textContent = '真实数据 · '+state.updated;
@@ -917,17 +938,24 @@ function applyLiveData(){
 }
 
 function fetchLiveData(){
-  fetch(LIVE_DATA_URL + '?t=' + Date.now())
+  return fetch(LIVE_DATA_URL + '?t=' + Date.now())
     .then(r=>r.json())
     .then(d=>{
       // 忽略仍标记为演示的数据
       if(d && !d.demo && d.routes && d.routes.length){
+        const prev = liveData ? JSON.stringify(liveData.routes) : '';
+        const changed = prev !== JSON.stringify(d.routes);
         liveData = d;
-        const ok = applyLiveData();
-        if(ok) showToast('已加载真实票价数据');
+        const flights = liveToFlights();
+        if(flights){
+          realFlights = flights.slice();
+          applyLiveData();
+        }
+        return changed;
       }
+      return false;
     })
-    .catch(e=>{ /* 读不到就用演示数据 */ });
+    .catch(e=>{ return false; });
 }
 
 window.addEventListener('DOMContentLoaded', ()=>{

@@ -326,3 +326,13 @@ button:active{transform:scale(.96)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 html[data-theme="dark"] .demo-strip{background:#2b2413;color:#e8c96a;border-color:#4d4021}
 html[data-theme="dark"] .srx-pchip:has(input:checked){background:color-mix(in srgb,var(--pc) 18%,#101823)}
+
+/* 真实数据说明条 */
+.src-note{display:flex;align-items:flex-start;gap:7px;margin:10px 0 2px;padding:8px 10px;border:1px solid rgba(11,98,214,.18);background:rgba(11,98,214,.05);border-radius:8px;font-size:11.5px;line-height:1.5;color:var(--tx2)}
+.src-note .ic{width:15px;height:15px;flex:0 0 auto;color:var(--blue);margin-top:1px}
+.src-note b{color:var(--blue)}
+/* 渠道标签为展示项，降低视觉权重、禁用交互 */
+.srx-chips{opacity:.55}
+.srx-chips .srx-pchip{cursor:default}
+.srx-chips input{pointer-events:none}
+.srx-chips-actions{opacity:.55}

@@ -50,7 +50,7 @@
     <!-- DEMO strip -->
     <div class="demo-strip" id="demoStrip">
       <span class="demoTag">DEMO</span>
-      <span>真实数据：Google Flights 采集 · 马币 RM · 经济/商务/头等舱 · 马来西亚常用平台</span>
+      <span>演示模式：点击城市选择出发/到达 · 马币 RM · 经济/商务/头等舱 · 马来西亚常用平台</span>
     </div>
 
     <!-- MONITOR TAB -->
@@ -109,7 +109,7 @@
     <section class="tab-content active" id="tab-search">
       <div class="ucard">
         <div class="uhead">
-          <div class="seclab"><span class="no">03</span><span class="zh">多平台实时检索</span><span class="en">MULTI-CHANNEL SEARCH</span></div>
+          <div class="seclab"><span class="no">03</span><span class="zh">实时票价检索</span><span class="en">LIVE FARE SEARCH</span></div>
           <div class="srx-hero-act">
             <button class="srx-btn" onclick="toggleProbe()" id="probeToggleBtn"><svg class="ic"><use href="#i-search"/></svg> 收起探针</button>
             <button class="srx-btn" onclick="toggleOverview()" id="ovToggleBtn"><svg class="ic"><use href="#i-chart"/></svg> 展开概览</button>
@@ -157,6 +157,11 @@
             <button class="cabin-chip" data-cabin="business">商务舱</button>
             <button class="cabin-chip" data-cabin="first">头等舱</button>
             <span class="cb-cur">马币 RM · 当前 <b id="cabinLabel">经济舱</b></span>
+          </div>
+
+          <div class="src-note">
+            <svg class="ic"><use href="#i-info"/></svg>
+            <span>真实票价来自 <b>Google Flights</b>（经 SerpApi 采集），每天定时更新一次。下方平台为渠道展示，不影响真实报价。</span>
           </div>
 
           <div class="srx-airlinebar" id="legSwitch" hidden>
@@ -270,7 +275,7 @@
   </main>
 
   <footer id="foot">
-    <span>GitHub · SerpApi 真实采集 · 马币 RM</span>
+    <span>GitHub · 演示模式 · 合成数据</span>
     <span id="footView">视图 3-6 分栏 / 搜索 R 立即扫描</span>
   </footer>
 
