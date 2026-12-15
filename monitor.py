@@ -16,7 +16,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE, "data")
 CONFIG_PATH = os.path.join(BASE, "config.json")
 PRICES_PATH = os.path.join(DATA_DIR, "prices.json")
-WEB_PRICES_PATH = os.path.join(BASE, "web", "prices.json")
+WEB_PRICES_PATH = os.path.join(BASE, "docs", "prices.json")
 HISTORY_PATH = os.path.join(DATA_DIR, "history.json")
 COUNTER_PATH = os.path.join(DATA_DIR, "quota.json")
 
