@@ -2,12 +2,12 @@
   "currency": "MYR",
   "hl": "en",
   "gl": "my",
-  "monthly_quota": 100,
+  "monthly_quota": 240,
   "deep_search": false,
 
   "ntfy": {
     "server": "https://ntfy.sh",
-    "topic": "YOUR_NTFY_TOPIC"
+    "topic": "flight-kul-rioeyuj3n6t0"
   },
 
   "notify": {
