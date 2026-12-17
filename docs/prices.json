@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16 21:23:00",
+  "updated": "2026-12-17 16:17:56",
   "currency": "MYR",
   "source": "SerpApi · Google Flights",
   "paused": false,
@@ -23,7 +23,7 @@
               "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAxLTE1agcIARIDS1VMcgcIARIDRlVLGh4SCjIwMjctMDEtMjJqBwgBEgNGVUtyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
               "level": "typical",
               "typical": [
-                1350,
+                1400,
                 2550
               ],
               "prev": 3741,
@@ -49,22 +49,7 @@
           "to": "ZRH",
           "cabins": {
             "经济舱": {
-              "price": 3062,
-              "target": 1800,
-              "hit": false,
-              "airline": "Emirates",
-              "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTAzagcIARIDS1VMcgcIARIDWlJIGh4SCjIwMjctMDctMTRqBwgBEgNaUkhyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
-              "level": "typical",
-              "typical": [
-                2700,
-                3800
-              ],
-              "prev": 3063,
-              "drop": 1,
-              "date": "2027-07-03",
-              "return_date": "2027-07-14",
-              "from": "KUL",
-              "to": "ZRH"
+              "price": null
             }
           }
         }
@@ -73,6 +58,7 @@
   ],
   "history": {
     "KUL-FUK|往返|经济舱": [
+      3741,
       3741,
       3741
     ],
