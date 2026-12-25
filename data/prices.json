@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 16:38:50",
+  "updated": "2026-12-25 16:51:23",
   "currency": "MYR",
   "source": "SerpApi · Google Flights",
   "paused": false,
@@ -16,18 +16,15 @@
           "to": "FUK",
           "cabins": {
             "经济舱": {
-              "price": 3498,
+              "price": 3500,
               "target": 1600,
               "hit": false,
               "airline": "Singapore Airlines",
               "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTAxLTE1agcIARIDS1VMcgcIARIDRlVLGh4SCjIwMjctMDEtMjJqBwgBEgNGVUtyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
-              "level": "typical",
-              "typical": [
-                1550,
-                2550
-              ],
-              "prev": 3497,
-              "drop": -1,
+              "level": "",
+              "typical": [],
+              "prev": 3498,
+              "drop": -2,
               "date": "2027-01-15",
               "return_date": "2027-01-22",
               "from": "KUL",
@@ -54,13 +51,10 @@
               "hit": false,
               "airline": "Emirates",
               "link": "https://www.google.com/travel/flights?hl=en&gl=my&curr=MYR&tfs=CBwQAhoeEgoyMDI3LTA3LTAzagcIARIDS1VMcgcIARIDWlJIGh4SCjIwMjctMDctMTRqBwgBEgNaUkhyBwgBEgNLVUxAAUgBcAGYAQE&tfu=EgIIAQ",
-              "level": "typical",
-              "typical": [
-                2700,
-                3800
-              ],
-              "prev": 3066,
-              "drop": 4,
+              "level": "",
+              "typical": [],
+              "prev": 3062,
+              "drop": 0,
               "date": "2027-07-03",
               "return_date": "2027-07-14",
               "from": "KUL",
@@ -82,7 +76,8 @@
       3495,
       3495,
       3497,
-      3498
+      3498,
+      3500
     ],
     "KUL-ZRH|往返|经济舱": [
       3063,
@@ -93,6 +88,7 @@
       3066,
       3066,
       3066,
+      3062,
       3062
     ]
   }
